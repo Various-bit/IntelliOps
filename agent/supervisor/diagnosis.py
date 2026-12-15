@@ -7,6 +7,7 @@ Verifier и eval-харнесс могли проверить опору. LLM-в
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any, TypedDict
 
 from schemas import Claim, Diagnosis, Incident, KnowledgeFinding, RootCause, TelemetryFinding
@@ -114,8 +115,11 @@ def rework_after_verification(
         return {}
 
     flagged = {index for index in verification.unsupported_claims if 0 <= index < len(diagnosis.claims)}
+    retained = [claim for index, claim in enumerate(diagnosis.claims) if index not in flagged]
     explanation = diagnosis.explanation
     if flagged:
+        # A removed assertion must not survive as uncited prose in the explanation.
+        explanation = " ".join(claim.text for claim in retained)
         explanation = (
             f"{explanation} Возврат от Verifier: исключены неподтверждённые утверждения ({len(flagged)})."
         ).strip()
@@ -123,7 +127,9 @@ def rework_after_verification(
         "retries": retries + 1,
         "diagnosis": diagnosis.model_copy(
             update={
-                "claims": [claim for index, claim in enumerate(diagnosis.claims) if index not in flagged],
+                "claims": retained,
+                "root_cause": RootCause.UNKNOWN if flagged and not retained else diagnosis.root_cause,
+                "confidence": 0.0 if flagged and not retained else diagnosis.confidence,
                 "explanation": explanation,
                 "verification": None,
                 "retries": retries + 1,
@@ -132,7 +138,9 @@ def rework_after_verification(
     }
 
 
-def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
+def supervisor_node(
+    state: dict[str, Any], *, assemble: Callable[[AssemblyState], Diagnosis] = assemble_diagnosis
+) -> dict[str, Any]:
     """Узел Supervisor для реального графа: маршрут уже отработал, здесь сборка.
 
     Повторяет контракт supervisor_stub: ничего не делает, пока воркеры не
@@ -149,4 +157,4 @@ def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     diagnosis = state.get("diagnosis")
     if diagnosis is not None:
         return rework_after_verification(diagnosis, state.get("retries", 0), MAX_RETRIES) or {}
-    return {"diagnosis": assemble_diagnosis(state)}
+    return {"diagnosis": assemble(state)}

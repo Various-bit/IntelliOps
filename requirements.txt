@@ -5,4 +5,6 @@ pytest
 ruff
 beautifulsoup4>=4.12,<5
 chromadb>=1,<2
+# Chroma's ONNX tokenizer calls enable_truncation, removed in tokenizers 1.0.
+tokenizers>=0.13.2,<1
 pypdf[fonts]>=6,<7
