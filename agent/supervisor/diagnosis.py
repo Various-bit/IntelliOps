@@ -15,6 +15,9 @@ from schemas import Claim, Diagnosis, Incident, KnowledgeFinding, RootCause, Tel
 CONFIDENCE_WITH_EVIDENCE = 0.7
 CONFIDENCE_WITHOUT_EVIDENCE = 0.3
 
+# Сколько раз Verifier может вернуть гипотезу на доработку (#15).
+MAX_RETRIES = 1
+
 
 class AssemblyState(TypedDict, total=False):
     incident: Incident
@@ -86,6 +89,49 @@ def assemble_diagnosis(state: AssemblyState) -> Diagnosis:
     )
 
 
+def rework_after_verification(
+    diagnosis: Diagnosis,
+    retries: int,
+    max_retries: int = MAX_RETRIES,
+) -> dict[str, Any] | None:
+    """Возврат гипотезы от Verifier в Supervisor (#15).
+
+    `None` — возвращать нечего: вердикт положительный либо Verifier не запускался.
+    Иначе пока лимит возвратов не исчерпан, диагноз уходит на доработку: Supervisor
+    выбрасывает утверждения, которые Verifier не подтвердил, снимает `verification`
+    (граф проверит диагноз заново) и увеличивает счётчик возвратов. Если Verifier не
+    назвал конкретных утверждений, состав диагноза не меняется, но возврат всё равно
+    считается и повторная проверка выполняется: вердикт мог быть случайным.
+
+    На исчерпании лимита возвращается пустое обновление — диагноз принимается как
+    есть (`verification.verified=False`), чтобы результат и `retries` дошли до
+    eval-отчёта, а не потерялись.
+    """
+    verification = diagnosis.verification
+    if verification is None or verification.verified:
+        return None
+    if retries >= max_retries:
+        return {}
+
+    flagged = {index for index in verification.unsupported_claims if 0 <= index < len(diagnosis.claims)}
+    explanation = diagnosis.explanation
+    if flagged:
+        explanation = (
+            f"{explanation} Возврат от Verifier: исключены неподтверждённые утверждения ({len(flagged)})."
+        ).strip()
+    return {
+        "retries": retries + 1,
+        "diagnosis": diagnosis.model_copy(
+            update={
+                "claims": [claim for index, claim in enumerate(diagnosis.claims) if index not in flagged],
+                "explanation": explanation,
+                "verification": None,
+                "retries": retries + 1,
+            }
+        ),
+    }
+
+
 def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     """Узел Supervisor для реального графа: маршрут уже отработал, здесь сборка.
 
@@ -101,8 +147,6 @@ def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     if pending:
         return {}
     diagnosis = state.get("diagnosis")
-    if diagnosis is not None and diagnosis.verification is not None and not diagnosis.verification.verified:
-        return {"retries": state.get("retries", 0) + 1, "diagnosis": None}
     if diagnosis is not None:
-        return {}
+        return rework_after_verification(diagnosis, state.get("retries", 0), MAX_RETRIES) or {}
     return {"diagnosis": assemble_diagnosis(state)}

@@ -26,12 +26,18 @@ def test_override_node():
     assert calls == [1]
 
 
-def test_retry_is_bounded():
+def test_retry_is_bounded_and_diagnosis_survives():
+    """Возврат от Verifier ограничен, но последний диагноз не теряется (#15)."""
+    from agent.supervisor.diagnosis import MAX_RETRIES
+
     def verifier(state):
         d = state["diagnosis"].model_copy(update={"verification": Verification(verified=False)})
         return {"diagnosis": d}
 
-    assert run_local(INCIDENT, {"verifier": verifier}) is None
+    diagnosis = run_local(INCIDENT, {"verifier": verifier})
+    assert diagnosis is not None
+    assert diagnosis.verification.verified is False
+    assert diagnosis.retries == MAX_RETRIES
 
 
 def test_guard_blocks():

@@ -24,5 +24,5 @@ class Diagnosis(Base):
     confidence: float = Field(ge=0, le=1)
     claims: list[Claim] = Field(default_factory=list)
     verification: Verification | None = None
-    retries: int = Field(default=0, ge=0)
+    retries: int = Field(default=0, ge=0, description="Сколько раз Verifier вернул гипотезу на доработку")
     usage: list[UsageRecord] = Field(default_factory=list)

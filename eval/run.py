@@ -34,6 +34,7 @@ from eval.metrics import (
     aggregate_faithfulness,
     cost_metrics,
     faithfulness_for_case,
+    retry_metrics,
     root_cause_metrics,
 )
 from schemas import Diagnosis, Incident, KnowledgeFinding, RootCause, TelemetryFinding
@@ -168,6 +169,7 @@ def evaluate(
                 row["status"] = "ok"
                 row["predicted_root_cause"] = diagnosis.root_cause.value
                 row["confidence"] = diagnosis.confidence
+                row["retries"] = diagnosis.retries
                 row["diagnosis"] = diagnosis.model_dump(mode="json")
                 pairs.append((case["truth"], diagnosis.root_cause.value))
                 diagnoses.append(diagnosis)
@@ -197,6 +199,7 @@ def evaluate(
         "metrics": {
             "root_cause": root_cause_metrics(pairs),
             "cost_per_diagnosis": cost_metrics(diagnoses, mode=mode),
+            "verifier_returns": retry_metrics(diagnoses),
             "faithfulness": aggregate_faithfulness(faithfulness_items),
         },
         "cases": results,
@@ -240,6 +243,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Macro-F1: {report['metrics']['root_cause']['f1_macro']}")
     print(f"Cost per diagnosis: {report['metrics']['cost_per_diagnosis']['mean_usd_per_diagnosis']}")
     print(f"Faithfulness proxy: {report['metrics']['faithfulness']['score']}")
+    returns = report["metrics"]["verifier_returns"]
+    print(
+        f"Verifier returns: {returns['total_returns']} "
+        f"(cases with returns: {returns['cases_with_returns']}, max per case: {returns['max_returns']})"
+    )
     return 1 if report["cases_with_error"] or report["cases_without_diagnosis"] else 0
 
 

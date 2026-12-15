@@ -7,7 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from eval.metrics import aggregate_faithfulness, cost_metrics, faithfulness_for_case, root_cause_metrics
+from eval.metrics import (
+    aggregate_faithfulness,
+    cost_metrics,
+    faithfulness_for_case,
+    retry_metrics,
+    root_cause_metrics,
+)
 from eval.run import CaseError, evaluate, incident_for_agent, load_cases, main, parse_result
 from schemas import Citation, Claim, Diagnosis, Evidence, KnowledgeFinding, RootCause, TelemetryFinding, UsageRecord
 
@@ -123,6 +129,23 @@ def test_evaluate_custom_runner(tmp_path):
     assert report["cases_with_diagnosis"] == 1
     assert report["metrics"]["root_cause"]["accuracy"] == 1
     assert report["metrics"]["cost_per_diagnosis"]["total_usd"] is None
+
+
+def test_eval_reports_verifier_returns(tmp_path):
+    """Число возвратов от Verifier попадает в отчёт eval (#15)."""
+    cases = load_cases(create_case(tmp_path))
+
+    def runner(_):
+        return diagnosis().model_copy(update={"retries": 2})
+
+    report = evaluate(cases, runner=runner, mode="custom_runner")
+    returns = report["metrics"]["verifier_returns"]
+    assert report["cases"][0]["retries"] == 2
+    assert returns["total_returns"] == 2
+    assert returns["cases_with_returns"] == 1
+    assert returns["mean_returns_per_diagnosis"] == 2.0
+    assert returns["max_returns"] == 2
+    assert retry_metrics([])["mean_returns_per_diagnosis"] is None
 
 
 def test_evaluate_error_does_not_pretend_completion(tmp_path):
