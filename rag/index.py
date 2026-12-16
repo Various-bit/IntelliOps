@@ -1,6 +1,7 @@
 """Build the local Chroma collection from the Knowledge Agent corpus."""
 
 import argparse
+import gzip
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -73,7 +74,11 @@ def read_sections(path: Path) -> Iterator[tuple[int, str, str]]:
             heading = MARKDOWN_HEADING.match(line)
             blocks.append((bool(heading), heading[1] if heading else line))
     else:
-        soup = BeautifulSoup(path.read_bytes(), "html.parser")
+        # Some publishers serve compressed HTML even when the file ends in .html.
+        html = path.read_bytes()
+        if html.startswith(b"\x1f\x8b"):
+            html = gzip.decompress(html)
+        soup = BeautifulSoup(html, "html.parser")
         for tag in soup.find_all(["header", "nav", "footer", "aside", "script", "style"]):
             tag.decompose()
         article = soup.find("main") or soup.find("article") or soup.body or soup

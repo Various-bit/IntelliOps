@@ -132,12 +132,14 @@ def get_llm(
     base_url: str | None = None,
     budget_usd: float | None = None,
     transport: Transport | None = None,
+    cache: bool = True,
 ) -> LLMWrapper:
     """Возвращает обёртку для роли агента (кэшировано; параметры — из .env).
 
     Ключ читается из окружения/.env один раз при создании клиента.
+    cache=False изолирует счётчики токенов и бюджета параллельных кейсов.
     """
-    if role in _clients and transport is None:
+    if cache and role in _clients and transport is None:
         return _clients[role]
     from agent.config import load_settings
 
@@ -150,7 +152,7 @@ def get_llm(
         budget_usd=budget_usd if budget_usd is not None else settings.llm_budget_usd,
         transport=transport,
     )
-    if transport is None:
+    if cache and transport is None:
         _clients[role] = wrapper
     return wrapper
 

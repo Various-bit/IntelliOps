@@ -23,21 +23,50 @@ def read_report(path: Path) -> dict[str, Any]:
     return data
 
 
-def comparison_rows(baseline: dict[str, Any], multi_agent: dict[str, Any] | None) -> list[dict[str, Any]]:
+def _report_model(report: dict[str, Any]) -> str | None:
+    declared = report.get("model") or report.get("baseline", {}).get("model")
+    models = {record["model"] for case in report["cases"] for record in (case.get("diagnosis") or {}).get("usage", [])}
+    if declared:
+        models.add(declared)
+    if len(models) > 1:
+        raise ComparisonError("Report contains conflicting model names")
+    return next(iter(models), None)
+
+
+def comparison_rows(
+    baseline: dict[str, Any],
+    multi_agent: dict[str, Any] | None,
+    single_agent: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     if baseline.get("mode") != "naive_rag":
         raise ComparisonError("Baseline must be an actual naive_rag report")
-    source_ids = {item["case_id"] for item in baseline["cases"]}
+    truth = {item["case_id"]: item.get("ground_truth") for item in baseline["cases"]}
+    expected_model = _report_model(baseline)
+    reports = [("Naive RAG", "naive_rag", baseline)]
+    if single_agent is not None:
+        reports.append(("Single Agent", "single_agent", single_agent))
+    reports.append(("Multi-agent", "multi_agent", multi_agent))
     rows = []
-    for architecture, report in (("Naive RAG", baseline), ("Multi-agent", multi_agent)):
+    for architecture, mode, report in reports:
         if report is None:
             rows.append({"architecture": architecture, "run_status": "not_run"})
             continue
         ids = {item["case_id"] for item in report["cases"]}
         if not ids or len(ids) != len(report["cases"]) or len(ids) != report["cases_total"]:
             raise ComparisonError(f"{architecture}: missing or duplicate cases")
-        if source_ids != ids:
+        if truth.keys() != ids:
             raise ComparisonError("Runs use different case IDs; cannot compare fairly")
+        if any(truth[item["case_id"]] != item.get("ground_truth") for item in report["cases"]):
+            raise ComparisonError("Ground truth differs between runs")
         stub = report.get("mode") == "stub_graph"
+        model = _report_model(report)
+        if not stub and model and expected_model and model != expected_model:
+            raise ComparisonError("Runs must use the same model")
+        if single_agent is not None:
+            if not model or report["mode"] != mode:
+                raise ComparisonError(f"Expected a model-backed {architecture} run")
+            if any(not (item.get("diagnosis") or {}).get("usage") for item in report["cases"]):
+                raise ComparisonError(f"{architecture}: missing per-case model usage")
         complete = (
             report["cases_with_error"] == 0
             and report["cases_without_diagnosis"] == 0
@@ -45,7 +74,7 @@ def comparison_rows(baseline: dict[str, Any], multi_agent: dict[str, Any] | None
         )
         row = {
             "architecture": architecture,
-            "model": report.get("baseline", {}).get("model"),
+            "model": model,
             "mode": report.get("mode", "unknown"),
             "cases": report["cases_total"],
             "diagnoses": report["cases_with_diagnosis"],
@@ -56,14 +85,22 @@ def comparison_rows(baseline: dict[str, Any], multi_agent: dict[str, Any] | None
         metrics = report["metrics"] if complete and not stub else {}
         root = metrics.get("root_cause", {})
         cost = metrics.get("cost_per_diagnosis", {})
+        faithfulness = metrics.get("faithfulness", {})
         row.update(
             accuracy=root.get("accuracy"),
             macro_f1_observed=root.get("f1_macro"),
             macro_f1_all_six=root.get("f1_macro_all_classes"),
             cost_usd_per_diagnosis=cost.get("mean_usd_per_diagnosis"),
             pricing=cost.get("pricing"),
-            faithfulness_proxy=metrics.get("faithfulness", {}).get("score"),
+            faithfulness_proxy=faithfulness.get("score"),
+            supported_claims=faithfulness.get("supported_claims"),
+            assessed_claims=faithfulness.get("assessed_claims"),
+            verified_diagnoses=None,
         )
+        if complete and report.get("mode") == "multi_agent":
+            verdicts = [(item.get("diagnosis") or {}).get("verification") for item in report["cases"]]
+            if all(verdict is not None for verdict in verdicts):
+                row["verified_diagnoses"] = sum(verdict["verified"] for verdict in verdicts)
         rows.append(row)
     return rows
 
@@ -71,11 +108,16 @@ def comparison_rows(baseline: dict[str, Any], multi_agent: dict[str, Any] | None
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=REPO_ROOT / "eval/reports/naive_rag.json")
+    parser.add_argument("--single-agent", type=Path)
     parser.add_argument("--multi-agent", type=Path)
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "eval/reports/comparison.csv")
     args = parser.parse_args(argv)
     try:
-        rows = comparison_rows(read_report(args.baseline), read_report(args.multi_agent) if args.multi_agent else None)
+        rows = comparison_rows(
+            read_report(args.baseline),
+            read_report(args.multi_agent) if args.multi_agent else None,
+            read_report(args.single_agent) if args.single_agent else None,
+        )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("w", encoding="utf-8", newline="") as out:
             writer = csv.DictWriter(out, fieldnames=list(rows[0]))

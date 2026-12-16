@@ -90,6 +90,8 @@ def supervisor_stub(state: GraphState) -> dict[str, Any]:
 
 
 def route(state: GraphState) -> str:
+    if "supervisor" in (state.get("worker_errors") or {}):
+        return END
     for worker in WORKERS:
         if _worker_pending(state, worker):
             return worker
@@ -167,8 +169,9 @@ def build_real_graph(nodes: dict[str, Node] | None = None) -> CompiledStateGraph
     черновик диагноза правилами из findings (agent/supervisor/diagnosis.py).
     """
     from agent.telemetry import telemetry_node
+    from agent.verifier import verifier_node
 
-    real: dict[str, Node] = {"supervisor": supervisor_node, "telemetry": telemetry_node}
+    real: dict[str, Node] = {"supervisor": supervisor_node, "telemetry": telemetry_node, "verifier": verifier_node}
     try:
         from agent.guard import guard_node
 

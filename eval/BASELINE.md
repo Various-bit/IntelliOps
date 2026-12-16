@@ -13,7 +13,8 @@
 | Архитектура | Диагнозы | Accuracy | Macro-F1 | F1 по 6 классам | Faithfulness proxy | Оценка USD за диагноз |
 |---|---:|---:|---:|---:|---:|---:|
 | Naive RAG | 25/25 | 52% | 0,2281 | 0,1140 | 40/53 (75,47%) | 0,006365 |
-| Multi-agent | Прогон ожидается в #29 | — | — | — | — | — |
+
+[Сравнение с Single Agent и Multi-Agent и результаты Verifier](COMPARISON.md)
 
 Модель выбрала `equipment_fault` в 13 случаях, `unknown` в 8 и `sensor_fault` в 4.
 В разметке все случаи относятся к `equipment_fault`. Macro-F1 усредняет оценки
