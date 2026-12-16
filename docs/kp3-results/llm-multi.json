@@ -1,0 +1,1724 @@
+{
+  "generated_at_utc": "2026-12-16T09:42:18.570416+00:00",
+  "mode": "llm_multi",
+  "stub_warning": null,
+  "cases_total": 25,
+  "cases_with_diagnosis": 15,
+  "cases_without_diagnosis": 0,
+  "cases_with_error": 10,
+  "ground_truth_distribution": {
+    "equipment_fault": 25,
+    "sensor_fault": 0,
+    "connectivity": 0,
+    "power": 0,
+    "software": 0,
+    "unknown": 0
+  },
+  "metrics": {
+    "root_cause": {
+      "count": 15,
+      "accuracy": 0.0,
+      "f1_macro": 0.0,
+      "f1_macro_all_classes": 0.0,
+      "per_class": {
+        "equipment_fault": {
+          "support": 15,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "sensor_fault": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "connectivity": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "power": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "software": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 0,
+          "predicted": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "note": "f1_macro uses labels present in ground truth or predictions; all_classes includes all six RootCause labels"
+    },
+    "cost_per_diagnosis": {
+      "total_usd": 0.403133,
+      "mean_usd_per_diagnosis": 0.026875533333333333,
+      "cases_with_usage": 15,
+      "cases_evaluated": 15,
+      "note": "mean is over cases with recorded usage; total is null if coverage is incomplete"
+    },
+    "verifier_returns": {
+      "cases_evaluated": 15,
+      "cases_with_returns": 7,
+      "total_returns": 7,
+      "mean_returns_per_diagnosis": 0.4666666666666667,
+      "max_returns": 1
+    },
+    "faithfulness": {
+      "score": 0.9866666666666667,
+      "supported_claims": 74,
+      "assessed_claims": 75,
+      "total_claims": 75,
+      "not_assessed_claims": 0,
+      "method": "reference/Verifier proxy; no semantic entailment verification",
+      "note": "null means insufficient claim evidence, not 100% faithfulness"
+    },
+    "reference_only": {
+      "score": 1.0,
+      "supported_claims": 75,
+      "assessed_claims": 75,
+      "total_claims": 75,
+      "not_assessed_claims": 0,
+      "method": "reference/Verifier proxy; no semantic entailment verification",
+      "note": "null means insufficient claim evidence, not 100% faithfulness"
+    }
+  },
+  "retry_count": 7,
+  "cases": [
+    {
+      "case_id": "skab_other_5",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.7,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_other_5",
+        "root_cause": "unknown",
+        "explanation": "The supplied telemetry is dominated by the thermocouple channel: its evidence entry has max_zscore 21.3006 and mean 29.392428, while pressure, volume flow rate RMS, and current have max z-scores of about 3.17–3.40. This supports an isolated thermocouple deviation, but the supplied measurements and the general NPSH/cavitation excerpt do not provide calibration, maintenance, sensor-status, electrical, connectivity, software, or incident-specific hydraulic evidence needed to assign a specific cause. Therefore the root cause is left unknown rather than asserting sensor fault or cavitation.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "The thermocouple evidence entry shows max_zscore 21.3006, mean 29.392428, and mean_shift 0.0411.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Pressure, Volume Flow RateRMS, and Current have much smaller standardized deviations, with max z-scores of 3.4028, 3.2322, and 3.1661 respectively.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift",
+              "Volume Flow RateRMS:mean_shift",
+              "Current:mean_shift"
+            ]
+          },
+          {
+            "text": "Among the supplied channels, the thermocouple channel is the dominant outlier.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Pressure:mean_shift",
+              "Volume Flow RateRMS:mean_shift",
+              "Current:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied excerpt discusses NPSH and cavitation avoidance generally and does not contain incident-specific NPSH, inlet-pressure, or pump-duty measurements.",
+            "citation_ids": [
+              "grundfos-cr-data:101"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The supplied evidence does not include calibration, maintenance, sensor-status, power, connectivity, software, or incident-specific hydraulic measurements that would establish a specific root cause.",
+            "citation_ids": [
+              "grundfos-cr-data:101"
+            ],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Pressure:mean_shift",
+              "Volume Flow RateRMS:mean_shift",
+              "Current:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 261,
+            "output_tokens": 151,
+            "cost_usd": 0.000714
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1473,
+            "output_tokens": 4269,
+            "cost_usd": 0.01428
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1083,
+            "output_tokens": 1674,
+            "cost_usd": 0.006105
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 2030,
+            "output_tokens": 4416,
+            "cost_usd": 0.015278
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1089,
+            "output_tokens": 1077,
+            "cost_usd": 0.00432
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_6",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.22,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_other_6",
+        "root_cause": "unknown",
+        "explanation": "The supplied telemetry shows a multi-channel anomaly with mean shifts in Volume Flow RateRMS, Thermocouple, Accelerometer2RMS, and Pressure. Volume Flow RateRMS has the largest maximum z-score and a negative mean shift. The supplied document excerpts provide generic pressure-sensor process-data, motor-overload/ambient-temperature, and temperature/pressure sensor kit information, but they do not establish a specific fault mechanism for this incident. Therefore, a specific root cause is not supported by the provided evidence.",
+        "confidence": 0.22,
+        "claims": [
+          {
+            "text": "Telemetry flags an anomaly from 2020-02-08T16:38:10 to 2020-02-08T16:44:10 with severity 0.617 and mean shifts in all four supplied series: Volume Flow RateRMS, Thermocouple, Accelerometer2RMS, and Pressure.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Accelerometer2RMS:mean_shift",
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS has a negative mean shift of -0.7168 and the largest maximum z-score (4.9329), with mean 126.419752.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple, Accelerometer2RMS, and Pressure each show positive mean shifts and maximum z-scores above 4.0.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Accelerometer2RMS:mean_shift",
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied excerpts describe generic pressure-sensor IO-Link process data, motor-overload/ambient-temperature troubleshooting, and temperature/pressure sensor kit information; they do not identify an incident-specific cause.",
+            "citation_ids": [
+              "ifm-pn7094:9",
+              "grundfos-cr-manual:163",
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "unsupported_claims": [
+            0
+          ],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 267,
+            "output_tokens": 194,
+            "cost_usd": 0.000849
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1905,
+            "output_tokens": 2093,
+            "cost_usd": 0.008184
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1442,
+            "output_tokens": 1653,
+            "cost_usd": 0.006401
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 2389,
+            "output_tokens": 2337,
+            "cost_usd": 0.0094
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1482,
+            "output_tokens": 857,
+            "cost_usd": 0.004053
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 3,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_7",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.35,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_7",
+        "root_cause": "unknown",
+        "explanation": "Telemetry flagged an anomaly with mean shifts in Thermocouple, Accelerometer1RMS, Accelerometer2RMS, and Volume Flow RateRMS. The supplied excerpts provide only general vibration-monitoring and motor-protection context and do not contain incident-specific evidence tying these measurements to a particular fault, so the root cause is unknown.",
+        "confidence": 0.35,
+        "claims": [
+          {
+            "text": "Thermocouple showed a mean shift of 0.0843 with max z-score 23.8106 and mean 29.819728.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS showed a mean shift of 0.3403 with max z-score 6.9004 and mean 0.522026.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS showed a mean shift of 0.3179 with max z-score 6.4833 and mean 0.460885.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS showed a mean shift of -0.805 with max z-score 4.7233 and mean 126.775677.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The cited excerpts provide general vibration-monitoring hardware specifications and motor overload/ambient-temperature checks, not incident-specific evidence of a particular cause.",
+            "citation_ids": [
+              "ifm-vnb001:4",
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 274,
+            "output_tokens": 115,
+            "cost_usd": 0.000619
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1635,
+            "output_tokens": 2071,
+            "cost_usd": 0.007848
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1127,
+            "output_tokens": 642,
+            "cost_usd": 0.003053
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_8",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.3,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_other_8",
+        "root_cause": "unknown",
+        "explanation": "The incident is a multi-signal anomaly, but the supplied telemetry shows only small mean shifts with elevated max z-scores. The manual excerpts describe general mechanisms (loss of flow causing temperature rise; ambient temperature affecting overload protection), but no supplied measurement establishes a stopped-flow condition, motor overload, ambient-temperature problem, sensor failure, or other specific cause. Therefore root_cause is unknown.",
+        "confidence": 0.3,
+        "claims": [
+          {
+            "text": "Telemetry reports an anomaly across Accelerometer2RMS, Accelerometer1RMS, Thermocouple, and Volume Flow RateRMS in the incident interval, with max z-scores of 13.7982, 13.3768, 10.5322, and 6.113 respectively.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The reported mean shifts are +0.0006 for Accelerometer2RMS, -0.0054 for Accelerometer1RMS, +0.0924 for Thermocouple, and -0.3063 for Volume Flow RateRMS.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The Grundfos excerpt states that stopping flow through a pump can transfer power to the liquid as heat and cause a temperature rise, but the supplied flow evidence reports a mean shift of -0.3063 and a mean of 127.709041, not an explicit zero-flow or stopped-flow condition.",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The other Grundfos excerpt addresses motor overload protection devices at higher ambient temperature and checking ambient temperature near the motor and protection devices; the supplied incident inputs contain no ambient-temperature or overload-protection measurements.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 274,
+            "output_tokens": 259,
+            "cost_usd": 0.001051
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1575,
+            "output_tokens": 1814,
+            "cost_usd": 0.007017
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1312,
+            "output_tokens": 3677,
+            "cost_usd": 0.012343
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 2263,
+            "output_tokens": 3282,
+            "cost_usd": 0.012109
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1186,
+            "output_tokens": 1705,
+            "cost_usd": 0.006301
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_9",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.35,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_9",
+        "root_cause": "unknown",
+        "explanation": "All four monitored series show statistically significant mean shifts in the same six-minute window: Volume Flow RateRMS drops, both Accelerometer1RMS and Accelerometer2RMS rise, and Thermocouple drops slightly. This indicates a real multivariate anomaly, but the supplied documentation is generic: the vibration sensor excerpt describes monitoring capabilities, and the pump manual excerpt discusses motor overload protection without tying it to this incident. The available evidence does not establish whether the cause is equipment, sensor, connectivity, power, or software, so the root cause is left unknown.",
+        "confidence": 0.35,
+        "claims": [
+          {
+            "text": "During the incident window, Volume Flow RateRMS showed a mean shift of -2.2916 with a maximum z-score of 8.5223 and a mean value of 126.052246.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "In the same interval, Accelerometer2RMS and Accelerometer1RMS both showed positive mean shifts of 0.3731 and 0.3476, with maximum z-scores of 5.6407 and 5.2985 respectively.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple showed a mean shift of -0.1839 with a maximum z-score of 5.5334 and a mean value of 29.471828 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied vibration sensor excerpt describes condition monitoring and vibration measurement capabilities, but it does not identify a specific fault in this incident.",
+            "citation_ids": [
+              "ifm-vnb001:3"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The supplied pump manual excerpt discusses motor overload protection and ambient-temperature checks, but it does not link those mechanisms to the observed measurements in this incident.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 274,
+            "output_tokens": 163,
+            "cost_usd": 0.000763
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1751,
+            "output_tokens": 1636,
+            "cost_usd": 0.006659
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1320,
+            "output_tokens": 1616,
+            "cost_usd": 0.006168
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_0",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.4,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_valve1_0",
+        "root_cause": "unknown",
+        "explanation": "The supplied telemetry shows a clear anomaly in temperature-related series: Temperature mean_shift -3.0707 with max_zscore 14.2242, and Thermocouple mean_shift -0.0448 with max_zscore 13.1978. Accelerometer1RMS and Accelerometer2RMS have mean shifts of only 0.0001 (max z-scores 3.051 and 2.816). The cited excerpts are general product/manual guidance on vibration monitoring and ambient-temperature/overload checks, not incident-specific evidence. No supplied measurement or excerpt identifies an equipment, sensor, connectivity, power, or software cause, so the specific root cause remains unknown.",
+        "confidence": 0.4,
+        "claims": [
+          {
+            "text": "Temperature has a mean shift of -3.0707 and a maximum z-score of 14.2242 in the supplied anomaly evidence.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple has a mean shift of -0.0448 and a maximum z-score of 13.1978 in the supplied anomaly evidence.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS and Accelerometer2RMS each have a mean shift of 0.0001, with maximum z-scores of 3.051 and 2.816 respectively.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The ifm excerpt describes a compact vibration sensor for online monitoring of overall vibration according to ISO 10816 and mentions additional process values such as temperature.",
+            "citation_ids": [
+              "ifm-vnb001:1",
+              "ifm-vnb001:3"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The Grundfos excerpt describes checking ambient temperature near motor overload protection devices and replacing standard protection devices when ambient temperature is high.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The supplied telemetry evidence contains statistical summaries for the four series and does not itself identify whether the temperature-related anomaly is a process change, a sensor/instrumentation fault, or another cause.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Thermocouple:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 266,
+            "output_tokens": 155,
+            "cost_usd": 0.000731
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1679,
+            "output_tokens": 2611,
+            "cost_usd": 0.009512
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1299,
+            "output_tokens": 3824,
+            "cost_usd": 0.012771
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 2246,
+            "output_tokens": 3820,
+            "cost_usd": 0.013706
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1348,
+            "output_tokens": 4351,
+            "cost_usd": 0.014401
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 6,
+        "assessed": 6,
+        "total_claims": 6,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 6,
+        "assessed": 6,
+        "total_claims": 6,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_1",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.6,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_1",
+        "root_cause": "unknown",
+        "explanation": "The supplied telemetry shows concurrent anomalous shifts across Temperature, Thermocouple, Pressure, and Volume Flow RateRMS, with the largest z-scores in the temperature-related series. The retrieved document excerpts describe generic pump mechanisms such as temperature rise during stopped flow, NPSH/cavitation risk, and ambient-temperature effects on motor overload protection, but they do not establish that any such mechanism occurred in this incident. No supplied evidence isolates a specific equipment fault, sensor fault, connectivity issue, power issue, or software cause, so the root cause is unknown.",
+        "confidence": 0.6,
+        "claims": [
+          {
+            "text": "Temperature shows an anomalous mean shift of -0.7496 with max_zscore 26.7727 and mean 73.550629.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple shows an anomalous mean shift of -0.0267 with max_zscore 12.1054 and mean 25.726215.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Pressure shows a mean shift of 0.0581 with max_zscore 4.5375 and mean 0.066762.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS shows an anomalous mean shift of -0.976 with max_zscore 3.7209 and mean 31.069638.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The Grundfos manual notes that stopping flow through a pump can transfer power to the pumped liquid as heat and cause a temperature rise, creating overheating risk; this is a general mechanism and not incident-specific evidence.",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The Grundfos data discusses minimum inlet pressure and NPSH, warning that selecting a pump too far to the right on the NPSH curve can cause cavitation; this is general guidance and not incident-specific evidence.",
+            "citation_ids": [
+              "grundfos-cr-data:101"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The Grundfos manual describes checking ambient temperature near motor overload protection devices and replacing standard protection with ambient-compensated protection when conditions differ; this is general troubleshooting guidance and not incident-specific evidence.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The telemetry contains concurrent anomalous shifts in multiple series, but these measurements alone do not identify whether the cause is process-related, a sensor fault, connectivity, power, or software.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Thermocouple:mean_shift",
+              "Pressure:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 259,
+            "output_tokens": 191,
+            "cost_usd": 0.000832
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1827,
+            "output_tokens": 4166,
+            "cost_usd": 0.014325
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1584,
+            "output_tokens": 5271,
+            "cost_usd": 0.017397
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 8,
+        "assessed": 8,
+        "total_claims": 8,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 8,
+        "assessed": 8,
+        "total_claims": 8,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_10",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.55,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_valve1_10",
+        "root_cause": "unknown",
+        "explanation": "The incident window shows a strong Volume Flow RateRMS deviation and a high-z-score Accelerometer2RMS deviation, with smaller nonzero deviations in Pressure and Accelerometer1RMS. The supplied documentation only describes general vibration and pressure sensor characteristics and does not establish an incident-specific fault mechanism or failed component. Because the measurements alone do not distinguish an equipment fault from a sensor or other cause, the specific root cause is unknown.",
+        "confidence": 0.55,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS shows a mean shift of -2.2203 with max z-score 7.2118 and mean 30.715929 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS shows a mean shift of 0.0018 with max z-score 6.7163 and mean 0.041784 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Pressure shows a mean shift of -0.0467 with max z-score 3.506 and mean 0.071202 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS shows a mean shift of 0.0002 with max z-score 3.0161 and mean 0.027791 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied documentation describes the VNB001 as an online vibration-monitoring sensor for overall vibration according to ISO 10816, and the PN7094 documentation lists pressure-sensor shock and vibration resistance specifications.",
+            "citation_ids": [
+              "ifm-vnb001:1",
+              "ifm-vnb001:4",
+              "ifm-pn7094:11"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 268,
+            "output_tokens": 160,
+            "cost_usd": 0.000748
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1908,
+            "output_tokens": 3502,
+            "cost_usd": 0.012414
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1489,
+            "output_tokens": 1144,
+            "cost_usd": 0.004921
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 2439,
+            "output_tokens": 3165,
+            "cost_usd": 0.011934
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1451,
+            "output_tokens": 1207,
+            "cost_usd": 0.005072
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_11",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.62,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_11",
+        "root_cause": "unknown",
+        "explanation": "The only strong anomaly is a large downward mean shift in Volume Flow RateRMS. The accelerometer and thermocouple channels show negligible mean shifts. The supplied manual excerpt describes a stopped-flow overheating mechanism, but the thermocouple did not rise, so that mechanism is not corroborated. The evidence does not establish whether the flow anomaly reflects a real process/equipment change, an isolated flow-sensor fault, or another cause; therefore the root cause is unknown.",
+        "confidence": 0.62,
+        "claims": [
+          {
+            "text": "The dominant measured anomaly is a downward mean shift of -4.1489 in Volume Flow RateRMS, with max z-score 8.3573.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The other supplied channels show only negligible mean shifts: Accelerometer2RMS -0.0002, Thermocouple -0.0281, and Accelerometer1RMS +0.0001.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The manual notes that stopping pump flow can transfer power to the liquid as heat and cause a temperature rise, but the thermocouple in this incident decreased slightly rather than rising, so that overheating mechanism is not corroborated here.",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The measurements do not distinguish a real flow reduction or equipment issue from an isolated flow-sensor fault, and there is no supplied evidence for connectivity, power, or software causes.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer2RMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 274,
+            "output_tokens": 234,
+            "cost_usd": 0.000976
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1575,
+            "output_tokens": 4675,
+            "cost_usd": 0.0156
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1121,
+            "output_tokens": 1529,
+            "cost_usd": 0.005708
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_12",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.3,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_12",
+        "root_cause": "unknown",
+        "explanation": "The telemetry shows concurrent anomalies across accelerometer RMS, temperature, pressure, and thermocouple channels, with the accelerometer RMS having the highest max z-score. The supplied documentation only describes general vibration, temperature, and pressure sensor functions; it does not establish an incident-specific equipment, sensor, connectivity, power, or software cause. Therefore the root cause is classified as unknown.",
+        "confidence": 0.3,
+        "claims": [
+          {
+            "text": "The accelerometer RMS channel shows a maximum z-score of 4.8382 with a reported mean shift of 0.0 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The temperature channel shows a mean shift of 1.6286 and a maximum z-score of 4.0211 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "The pressure channel shows a mean shift of 0.0077 and a maximum z-score of 3.857 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "The thermocouple channel shows a mean shift of -0.0316 and a maximum z-score of 3.0933 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The VNB001 vibration sensor is described as intended for online monitoring of overall vibration severity according to ISO 10816 and measures average vibration velocity.",
+            "citation_ids": [
+              "ifm-vnb001:1"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The Grundfos documentation lists temperature sensors and Danfoss pressure sensor kits, including sensors with 4-20 mA output.",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The Grundfos manual notes that ambient temperature near motor overload protection devices can matter for protection device selection.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "No supplied excerpt identifies a specific incident-specific root cause for the concurrent anomalies; the cited documents provide general sensor and protection-device context only.",
+            "citation_ids": [
+              "ifm-vnb001:1",
+              "grundfos-cr-data:310",
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Temperature:mean_shift",
+              "Pressure:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 260,
+            "output_tokens": 253,
+            "cost_usd": 0.001019
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1827,
+            "output_tokens": 2110,
+            "cost_usd": 0.008157
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1518,
+            "output_tokens": 1033,
+            "cost_usd": 0.004617
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 8,
+        "assessed": 8,
+        "total_claims": 8,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 8,
+        "assessed": 8,
+        "total_claims": 8,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_13",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.35,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_13",
+        "root_cause": "unknown",
+        "explanation": "Telemetry shows an anomaly with the strongest mean shift in Volume Flow RateRMS, together with smaller simultaneous shifts in Accelerometer2RMS, Pressure, and Thermocouple. The only supplied document excerpt discusses motor overload protection and capacitor replacement at high ambient temperature and does not establish a mechanism for this incident. Because no supplied measurement or excerpt supports a specific equipment, sensor, connectivity, power, or software cause, the root cause is left unknown.",
+        "confidence": 0.35,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS shows a mean shift of -6.9365 with max z-score 5.3352.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS shows a mean shift of 0.0002 with max z-score 4.1427.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Pressure shows a mean shift of 0.0086 with max z-score 3.4443.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple shows a mean shift of -0.0081 with max z-score 3.3524.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied manual excerpt addresses motor overload protection and capacitor replacement at higher ambient temperature, but it does not identify a mechanism for this incident.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 267,
+            "output_tokens": 183,
+            "cost_usd": 0.000816
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1375,
+            "output_tokens": 1565,
+            "cost_usd": 0.00607
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 849,
+            "output_tokens": 1311,
+            "cost_usd": 0.004782
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 5,
+        "assessed": 5,
+        "total_claims": 5,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_14",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.45,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_valve1_14",
+        "root_cause": "unknown",
+        "explanation": "The supplied telemetry marks an anomaly with simultaneous negative mean shifts across Temperature, Volume Flow RateRMS, Accelerometer1RMS, and Thermocouple. The largest standardized deviations are in Temperature and Volume Flow RateRMS, while Accelerometer1RMS and Thermocouple shifts are smaller in absolute terms. The supplied manual excerpts are general troubleshooting text about motor overload protection, capacitor replacement, power lead phase sequence, and vent filling; they do not establish that those mechanisms occurred in this incident. Because the available measurements do not isolate a specific sensor fault, equipment fault, power issue, connectivity issue, or software issue, the specific root cause remains unknown.",
+        "confidence": 0.45,
+        "claims": [
+          {
+            "text": "The anomaly window contains negative mean shifts in all four supplied series, with the largest max z-scores in Temperature (9.0975) and Volume Flow RateRMS (8.3249), and smaller max z-scores in Accelerometer1RMS (3.8573) and Thermocouple (3.7681).",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "The cited manual excerpts describe general maintenance and troubleshooting topics, including motor overload protection, capacitor replacement, incoming power supply lead phase sequence, and air vent filling; they do not contain incident-specific observations linking those mechanisms to this event.",
+            "citation_ids": [
+              "grundfos-cr-manual:163",
+              "grundfos-cr-manual:149"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The supplied telemetry and citations do not directly identify a failed sensor or component, nor do they isolate whether the cause is process-related, equipment-related, power-related, connectivity-related, or software-related; therefore no specific root-cause class is supported.",
+            "citation_ids": [
+              "grundfos-cr-manual:163",
+              "grundfos-cr-manual:149"
+            ],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 266,
+            "output_tokens": 183,
+            "cost_usd": 0.000815
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1499,
+            "output_tokens": 1589,
+            "cost_usd": 0.006266
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 972,
+            "output_tokens": 513,
+            "cost_usd": 0.002511
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1919,
+            "output_tokens": 3221,
+            "cost_usd": 0.011582
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1093,
+            "output_tokens": 1792,
+            "cost_usd": 0.006469
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 3,
+        "assessed": 3,
+        "total_claims": 3,
+        "method": "reference_ids_proxy"
+      },
+      "reference_check": {
+        "supported": 3,
+        "assessed": 3,
+        "total_claims": 3,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_15",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.35,
+      "retries": 1,
+      "diagnosis": {
+        "incident_id": "skab_valve1_15",
+        "root_cause": "unknown",
+        "explanation": "The only strong supplied anomaly is a large negative mean shift in Volume Flow RateRMS, while Accelerometer1RMS, Thermocouple, and Accelerometer2RMS show much smaller shifts. The supplied manual excerpt discusses motor overload protection, ambient temperature, and capacitor replacement, but it does not establish a mechanism for the volume-flow anomaly. No supplied measurement or document identifies a specific equipment, sensor, connectivity, power, or software cause, so the root cause remains unknown.",
+        "confidence": 0.35,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS shows the dominant anomaly, with a mean shift of -8.3276 and a max z-score of 10.6668 during the incident window.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS, Thermocouple, and Accelerometer2RMS have much smaller mean shifts (0.0003, -0.0656, and 0.0008 respectively) and max z-scores at or below 3.3881, so they do not establish a separate mechanism.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift",
+              "Thermocouple:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied manual excerpt concerns motor overload protection, ambient temperature checks, and capacitor replacement; it does not document a volume-flow failure or identify a cause for this incident.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 1,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 273,
+            "output_tokens": 218,
+            "cost_usd": 0.000927
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1381,
+            "output_tokens": 2822,
+            "cost_usd": 0.009847
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 833,
+            "output_tokens": 2164,
+            "cost_usd": 0.007325
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1783,
+            "output_tokens": 1875,
+            "cost_usd": 0.007408
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 841,
+            "output_tokens": 1476,
+            "cost_usd": 0.005269
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 3,
+        "assessed": 3,
+        "total_claims": 3,
+        "method": "reference_ids_proxy"
+      },
+      "reference_check": {
+        "supported": 3,
+        "assessed": 3,
+        "total_claims": 3,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_2",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.5,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_2",
+        "root_cause": "unknown",
+        "explanation": "Telemetry shows an anomaly with mean shifts across Thermocouple, Accelerometer1RMS, Accelerometer2RMS, and Temperature, including a high Thermocouple max z-score. However, the supplied measurements do not identify a specific equipment, sensor, connectivity, power, or software cause. The retrieved manual excerpt describes general ambient-temperature checks for motor overload protection devices, but it does not establish that this mechanism occurred in this incident. Therefore the root cause is unknown.",
+        "confidence": 0.5,
+        "claims": [
+          {
+            "text": "Thermocouple telemetry shows a mean shift of -0.0348 with max_zscore=5.0285.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS telemetry shows a mean shift of 0.0001 with max_zscore=3.7058.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS telemetry shows a mean shift of -0.0001 with max_zscore=3.1505.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature telemetry shows a mean shift of 0.6101 with max_zscore=3.1374.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied manual excerpt describes checking ambient temperature near motor overload protection devices and replacing standard protection devices with ambient-compensated devices when ambient temperature at the motor is lower, especially above 104 °F (40 °C); this is general guidance and does not identify the cause of this incident.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "text": "The available evidence consists of the listed mean-shift measurements, and none of the supplied evidence links the observed telemetry changes to a specific equipment, sensor, connectivity, power, or software fault.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Accelerometer1RMS:mean_shift",
+              "Accelerometer2RMS:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 269,
+            "output_tokens": 172,
+            "cost_usd": 0.000785
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1377,
+            "output_tokens": 2695,
+            "cost_usd": 0.009462
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 989,
+            "output_tokens": 2171,
+            "cost_usd": 0.007502
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 6,
+        "assessed": 6,
+        "total_claims": 6,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 6,
+        "assessed": 6,
+        "total_claims": 6,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_3",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "unknown",
+      "confidence": 0.35,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_3",
+        "root_cause": "unknown",
+        "explanation": "The telemetry flags an anomaly with simultaneous deviations across volume flow, thermocouple, temperature, and accelerometer series. Volume flow shows the largest mean shift and max z-score, while thermocouple, temperature, and accelerometer also show elevated max z-scores. However, the supplied measurements and the single manual excerpt do not isolate a specific equipment, sensor, connectivity, power, or software cause. The manual excerpt discusses ambient-temperature effects on motor overload protection devices but does not establish that mechanism occurred in this incident. Root cause is therefore unknown.",
+        "confidence": 0.35,
+        "claims": [
+          {
+            "text": "The incident telemetry flags an anomaly, and the Volume Flow RateRMS series shows the largest deviation, with a mean shift of -1.3396 and max z-score of 5.4917.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The Thermocouple and Temperature series also show elevated max z-scores, 4.624 and 3.7219 respectively, with small mean shifts.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "The Accelerometer2RMS series has essentially no mean shift but has a max z-score of 3.074.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "The supplied manual excerpt only addresses ambient-temperature effects on motor overload protection devices and does not establish the cause of these simultaneous telemetry deviations.",
+            "citation_ids": [
+              "grundfos-cr-manual:163"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "unsupported_claims": [],
+          "comment": "LLM support review with reference validation."
+        },
+        "retries": 0,
+        "usage": [
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 264,
+            "output_tokens": 263,
+            "cost_usd": 0.001053
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 1372,
+            "output_tokens": 1789,
+            "cost_usd": 0.006739
+          },
+          {
+            "agent": "comparison",
+            "model": "deepseek-flash-1017",
+            "input_tokens": 855,
+            "output_tokens": 6098,
+            "cost_usd": 0.019149
+          }
+        ]
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "verifier_flags_proxy"
+      },
+      "reference_check": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_4",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve1_5",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve1_6",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve1_7",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve1_8",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve1_9",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve2_0",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve2_1",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve2_2",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    },
+    {
+      "case_id": "skab_valve2_3",
+      "ground_truth": "equipment_fault",
+      "status": "error",
+      "error": "RuntimeError"
+    }
+  ],
+  "backend": "llm",
+  "model_metadata": {
+    "model": "deepseek-flash-1017",
+    "pricing_basis": "fallback_estimate",
+    "usd_per_million_input_output": [
+      1.0,
+      3.0
+    ],
+    "cost_note": "Calculated from token usage and project prices; not provider billing."
+  },
+  "limitations": "Same configured LLM, corpus and cases; input class distribution is limited."
+}

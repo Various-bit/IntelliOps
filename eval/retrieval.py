@@ -7,7 +7,7 @@ from pathlib import Path
 from chromadb import PersistentClient
 
 from agent.config import load_settings
-from eval.architectures import prepare
+from agent.telemetry.analyst import analyze_incident
 from eval.run import REPO_ROOT, incident_for_agent, load_cases
 from rag.index import COLLECTION_NAME, build_index
 
@@ -23,10 +23,12 @@ def main():
     raw_cases = {p.stem: json.loads(p.read_text()) for p in (REPO_ROOT / "eval/cases").glob("*.json")}
     prepared = []
     for case in load_cases(REPO_ROOT / "eval/cases"):
-        query, _ = prepare(incident_for_agent(case))
+        incident = incident_for_agent(case)
+        telemetry = analyze_incident(incident, allow_synthetic=False)
+        query = " ".join([incident.description, *(e.series for e in telemetry.evidence)]).strip()
         expected = {x["source_id"] for x in raw_cases[case["case_id"]].get("evidence_docs", [])}
-        if expected and query.description:
-            prepared.append((case["case_id"], query.description, expected))
+        if expected and query:
+            prepared.append((case["case_id"], query, expected))
     if not prepared:
         raise ValueError("No cases with measured symptoms and reference sources")
     summary = []

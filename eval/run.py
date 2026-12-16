@@ -173,9 +173,9 @@ def evaluate(
                 row["confidence"] = diagnosis.confidence
                 row["retries"] = diagnosis.retries
                 row["diagnosis"] = diagnosis.model_dump(mode="json")
+                faithfulness = faithfulness_for_case(diagnosis, value["knowledge"], value["telemetry"])
                 pairs.append((case["truth"], diagnosis.root_cause.value))
                 diagnoses.append(diagnosis)
-                faithfulness = faithfulness_for_case(diagnosis, value["knowledge"], value["telemetry"])
                 row["faithfulness"] = faithfulness
                 faithfulness_items.append(faithfulness)
         except Exception as exc:  # noqa: BLE001  # Failed cases are recorded rather than hiding a partial batch.

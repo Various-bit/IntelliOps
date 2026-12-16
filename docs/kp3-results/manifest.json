@@ -10,7 +10,7 @@
     "pydantic": "2.14.3"
   },
   "embedding_model": "Chroma default all-MiniLM-L6-v2, normalized vectors, squared L2",
-  "live_llm_run": false,
+  "live_llm_run": true,
   "corpus_sha256": {
     "aws-kinesis-outage.html": "77b93765aa03ec50259a0861c5ad3845547c2730761c46a262a16afdaabaed02",
     "cloudflare-analytics-outage.html": "5f9947aae3c06afd6a4bd9ac6a7a8ae611ac1a8f363073c142b24a66dc1b1131",
@@ -31,5 +31,14 @@
     "postgres-monitoring.html": "8f52a22b0af5b309da0eae65be31e6ba4c56554ddb1edf01c864846b870d9fcc",
     "postgres-pitr.html": "226888392409000197c8a817d4d5f7b6ef68a3ca9479d899b2840eb3ed4e885a",
     "postgres-wal.html": "126835ad310458226e1271200b3b3b6e22db4a2d941364c52525509c7b832c91"
-  }
+  },
+  "recheck_date": "2026-12-16",
+  "model": "deepseek-flash-1017",
+  "completed": {
+    "naive": 25,
+    "single": 25,
+    "multi": 15
+  },
+  "paired": 15,
+  "estimated_checkpoint_usd": 1.0897
 }

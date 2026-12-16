@@ -2,6 +2,7 @@
   {
     "architecture": "naive",
     "backend": "rules",
+    "model_metadata": null,
     "errors": 0,
     "metrics": {
       "root_cause": {
@@ -61,6 +62,13 @@
         "cases_with_usage": 0,
         "cases_evaluated": 25,
         "note": "no LLM calls in this backend; local compute/embedding costs excluded"
+      },
+      "verifier_returns": {
+        "cases_evaluated": 25,
+        "cases_with_returns": 0,
+        "total_returns": 0,
+        "mean_returns_per_diagnosis": 0.0,
+        "max_returns": 0
       },
       "faithfulness": {
         "score": 1.0,
@@ -76,6 +84,7 @@
   {
     "architecture": "single",
     "backend": "rules",
+    "model_metadata": null,
     "errors": 0,
     "metrics": {
       "root_cause": {
@@ -136,6 +145,13 @@
         "cases_evaluated": 25,
         "note": "no LLM calls in this backend; local compute/embedding costs excluded"
       },
+      "verifier_returns": {
+        "cases_evaluated": 25,
+        "cases_with_returns": 0,
+        "total_returns": 0,
+        "mean_returns_per_diagnosis": 0.0,
+        "max_returns": 0
+      },
       "faithfulness": {
         "score": 1.0,
         "supported_claims": 100,
@@ -150,6 +166,7 @@
   {
     "architecture": "multi",
     "backend": "rules",
+    "model_metadata": null,
     "errors": 0,
     "metrics": {
       "root_cause": {
@@ -209,6 +226,13 @@
         "cases_with_usage": 0,
         "cases_evaluated": 25,
         "note": "no LLM calls in this backend; local compute/embedding costs excluded"
+      },
+      "verifier_returns": {
+        "cases_evaluated": 25,
+        "cases_with_returns": 25,
+        "total_returns": 25,
+        "mean_returns_per_diagnosis": 1.0,
+        "max_returns": 1
       },
       "faithfulness": {
         "score": 1.0,

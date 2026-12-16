@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:02:52.988765+00:00",
+  "generated_at_utc": "2026-12-16T09:38:32.065038+00:00",
   "mode": "rules_single",
   "stub_warning": null,
   "cases_total": 25,
@@ -72,6 +72,13 @@
       "cases_with_usage": 0,
       "cases_evaluated": 25,
       "note": "no LLM calls in this backend; local compute/embedding costs excluded"
+    },
+    "verifier_returns": {
+      "cases_evaluated": 25,
+      "cases_with_returns": 0,
+      "total_returns": 0,
+      "mean_returns_per_diagnosis": 0.0,
+      "max_returns": 0
     },
     "faithfulness": {
       "score": 1.0,
@@ -1437,5 +1444,6 @@
     }
   ],
   "backend": "rules",
+  "model_metadata": null,
   "limitations": "Rules diagnostic control: naive and single share the same assembly; no LLM comparison."
 }

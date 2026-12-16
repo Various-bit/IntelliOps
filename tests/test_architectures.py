@@ -42,6 +42,8 @@ def test_comparison_llm_protocol_and_usage(monkeypatch, architecture, calls):
                     "incident_id": "incident",
                     "root_cause": "unknown",
                     "confidence": 0,
+                    "verification": {"verified": True},
+                    "retries": 9,
                     "explanation": "Pressure fell.",
                     "claims": [{"text": "Pressure fell.", "citation_ids": ["a"]}],
                 }
@@ -53,6 +55,9 @@ def test_comparison_llm_protocol_and_usage(monkeypatch, architecture, calls):
     assert result["diagnosis"].incident_id == incident.id
     assert len(result["diagnosis"].usage) == calls
     assert len(model.usage) == calls
+    assert result["diagnosis"].retries == 0
+    if architecture != "multi":
+        assert result["diagnosis"].verification is None
 
 
 def test_llm_revision_is_bounded_and_usage_is_accumulated(monkeypatch):
@@ -95,3 +100,27 @@ def test_llm_revision_is_bounded_and_usage_is_accumulated(monkeypatch):
     assert result["diagnosis"].retries == 1
     assert not result["diagnosis"].verification.verified
     assert len(result["diagnosis"].usage) == 5
+
+
+def test_resume_skips_completed_cases_and_retries_failures(monkeypatch, tmp_path):
+    from unittest.mock import Mock
+
+    from eval.batch import collect
+
+    monkeypatch.setattr("agent.knowledge.analyst.get_collection", Mock())
+    cases = [
+        {
+            "case_id": key,
+            "incident": Incident(
+                id=key, device_id="pump", time_start=datetime(2026, 1, 1), time_end=datetime(2026, 1, 2)
+            ),
+            "source": {"file": "a.csv", "dataset": "SKAB"},
+        }
+        for key in ("first", "second")
+    ]
+    runner = Mock(side_effect=[{"value": 1}, ValueError("private"), {"value": 2}])
+    monkeypatch.setattr("eval.batch.run_architecture", runner)
+    assert collect(cases, "naive", tmp_path, 1) == {"first": {"value": 1}, "second": None}
+    assert "private" not in (tmp_path / "naive-second.json").read_text()
+    assert collect(cases, "naive", tmp_path, 1) == {"first": {"value": 1}, "second": {"value": 2}}
+    assert runner.call_count == 3

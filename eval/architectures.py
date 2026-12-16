@@ -98,7 +98,9 @@ def run_architecture(incident: Incident, *, architecture: str, backend: str = "r
     )
     if diagnosis.incident_id != "incident":
         raise ValueError("LLM changed the incident identifier")
-    diagnosis = diagnosis.model_copy(update={"incident_id": incident.id, "usage": []})
+    diagnosis = diagnosis.model_copy(
+        update={"incident_id": incident.id, "usage": [], "verification": None, "retries": 0}
+    )
     if architecture == "multi":
         for attempt in range(2):
             verification = verify(diagnosis, knowledge, telemetry, model)
@@ -124,6 +126,8 @@ def run_architecture(incident: Incident, *, architecture: str, backend: str = "r
             )
             if diagnosis.incident_id != "incident":
                 raise ValueError("LLM changed the incident identifier")
-            diagnosis = diagnosis.model_copy(update={"incident_id": incident.id})
+            diagnosis = diagnosis.model_copy(
+                update={"incident_id": incident.id, "usage": [], "verification": None, "retries": 0}
+            )
     diagnosis = diagnosis.model_copy(update={"usage": model.usage[usage_start:]})
     return {"diagnosis": diagnosis, "knowledge": knowledge, "telemetry": telemetry}

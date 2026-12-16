@@ -1,0 +1,243 @@
+{
+  "case_ids": [
+    "skab_other_5",
+    "skab_other_6",
+    "skab_other_7",
+    "skab_other_8",
+    "skab_other_9",
+    "skab_valve1_0",
+    "skab_valve1_1",
+    "skab_valve1_10",
+    "skab_valve1_11",
+    "skab_valve1_12",
+    "skab_valve1_13",
+    "skab_valve1_14",
+    "skab_valve1_15",
+    "skab_valve1_2",
+    "skab_valve1_3"
+  ],
+  "model_metadata": {
+    "model": "deepseek-flash-1017",
+    "pricing_basis": "fallback_estimate",
+    "usd_per_million_input_output": [
+      1.0,
+      3.0
+    ],
+    "cost_note": "Calculated from token usage and project prices; not provider billing."
+  },
+  "results": {
+    "naive": {
+      "root_cause": {
+        "count": 15,
+        "accuracy": 0.06666666666666667,
+        "f1_macro": 0.0625,
+        "f1_macro_all_classes": 0.020833333333333332,
+        "per_class": {
+          "equipment_fault": {
+            "support": 15,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 0.06666666666666667,
+            "f1": 0.125
+          },
+          "sensor_fault": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "connectivity": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "power": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "software": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unknown": {
+            "support": 0,
+            "predicted": 14,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "note": "f1_macro uses labels present in ground truth or predictions; all_classes includes all six RootCause labels"
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "supported_claims": 77,
+        "assessed_claims": 77,
+        "total_claims": 77,
+        "not_assessed_claims": 0,
+        "method": "reference/Verifier proxy; no semantic entailment verification",
+        "note": "null means insufficient claim evidence, not 100% faithfulness"
+      },
+      "cost": {
+        "total_usd": 0.160625,
+        "mean_usd_per_diagnosis": 0.010708333333333332,
+        "cases_with_usage": 15,
+        "cases_evaluated": 15,
+        "note": "mean is over cases with recorded usage; total is null if coverage is incomplete"
+      },
+      "retries": 0,
+      "unknown": 14
+    },
+    "single": {
+      "root_cause": {
+        "count": 15,
+        "accuracy": 0.13333333333333333,
+        "f1_macro": 0.0784313725490196,
+        "f1_macro_all_classes": 0.0392156862745098,
+        "per_class": {
+          "equipment_fault": {
+            "support": 15,
+            "predicted": 2,
+            "precision": 1.0,
+            "recall": 0.13333333333333333,
+            "f1": 0.23529411764705882
+          },
+          "sensor_fault": {
+            "support": 0,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "connectivity": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "power": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "software": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unknown": {
+            "support": 0,
+            "predicted": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "note": "f1_macro uses labels present in ground truth or predictions; all_classes includes all six RootCause labels"
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "supported_claims": 82,
+        "assessed_claims": 82,
+        "total_claims": 82,
+        "not_assessed_claims": 0,
+        "method": "reference/Verifier proxy; no semantic entailment verification",
+        "note": "null means insufficient claim evidence, not 100% faithfulness"
+      },
+      "cost": {
+        "total_usd": 0.170771,
+        "mean_usd_per_diagnosis": 0.011384733333333334,
+        "cases_with_usage": 15,
+        "cases_evaluated": 15,
+        "note": "mean is over cases with recorded usage; total is null if coverage is incomplete"
+      },
+      "retries": 0,
+      "unknown": 12
+    },
+    "multi": {
+      "root_cause": {
+        "count": 15,
+        "accuracy": 0.0,
+        "f1_macro": 0.0,
+        "f1_macro_all_classes": 0.0,
+        "per_class": {
+          "equipment_fault": {
+            "support": 15,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "sensor_fault": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "connectivity": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "power": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "software": {
+            "support": 0,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unknown": {
+            "support": 0,
+            "predicted": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "note": "f1_macro uses labels present in ground truth or predictions; all_classes includes all six RootCause labels"
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "supported_claims": 75,
+        "assessed_claims": 75,
+        "total_claims": 75,
+        "not_assessed_claims": 0,
+        "method": "reference/Verifier proxy; no semantic entailment verification",
+        "note": "null means insufficient claim evidence, not 100% faithfulness"
+      },
+      "cost": {
+        "total_usd": 0.403133,
+        "mean_usd_per_diagnosis": 0.026875533333333333,
+        "cases_with_usage": 15,
+        "cases_evaluated": 15,
+        "note": "mean is over cases with recorded usage; total is null if coverage is incomplete"
+      },
+      "retries": 7,
+      "unknown": 15
+    }
+  }
+}
