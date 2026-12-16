@@ -16,6 +16,7 @@ from agent.config import load_settings
 SKAB_BASE_URL = "https://raw.githubusercontent.com/waico/SKAB/master/data"
 
 SKAB_FILES: tuple[str, ...] = (
+    "anomaly-free/anomaly-free.csv",
     *(f"valve1/{i}.csv" for i in range(16)),
     *(f"valve2/{i}.csv" for i in range(4)),
     *(f"other/{i}.csv" for i in range(1, 15)),
@@ -87,6 +88,8 @@ def load_into_timescaledb(database_url: str, skab_root: Path) -> int:
                 if not csv_path.exists():
                     continue
                 batch = list(iter_skab_rows(csv_path, source_file=rel_path))
+                # Идемпотентность: повторный запуск не плодит дубли
+                cur.execute("DELETE FROM telemetry WHERE source_file = %s", (rel_path,))
                 cur.executemany(
                     """
                     INSERT INTO telemetry (ts, device_id, metric, value, anomaly, source_file)
