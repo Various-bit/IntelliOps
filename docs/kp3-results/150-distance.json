@@ -1,0 +1,327 @@
+[
+  {
+    "case_id": "skab_other_5",
+    "expected": [
+      "ifm-vnb001"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-data"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_other_6",
+    "expected": [
+      "ifm-vnb001"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_other_7",
+    "expected": [
+      "ifm-vnb001"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "ifm-vnb001"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_other_8",
+    "expected": [
+      "ifm-vnb001"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "grundfos-cr-manual"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_other_9",
+    "expected": [
+      "ifm-vnb001"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "ifm-vnb001"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_0",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "ifm-vnb001",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_1",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_10",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "ifm-pn7094",
+      "ifm-pn7094"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_valve1_11",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "ifm-vnb001"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_valve1_12",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_13",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-data"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_14",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_15",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "ifm-vnb001"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_valve1_2",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "ifm-vnb001"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_3",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_4",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "ifm-vnb001",
+      "ifm-vnb001"
+    ],
+    "hit": false,
+    "recall": 0.0
+  },
+  {
+    "case_id": "skab_valve1_5",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_6",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_7",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_8",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-data",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve1_9",
+    "expected": [
+      "grundfos-cr-manual"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-data"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve2_0",
+    "expected": [
+      "grundfos-cr-data"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve2_1",
+    "expected": [
+      "grundfos-cr-data"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve2_2",
+    "expected": [
+      "grundfos-cr-data"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "ifm-vnb001",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  },
+  {
+    "case_id": "skab_valve2_3",
+    "expected": [
+      "grundfos-cr-data"
+    ],
+    "retrieved": [
+      "grundfos-cr-data",
+      "grundfos-cr-manual",
+      "grundfos-cr-manual"
+    ],
+    "hit": true,
+    "recall": 1.0
+  }
+]

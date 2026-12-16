@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_words": 100,
+    "overlap_words": 15,
+    "policy": "distance",
+    "documents": 19,
+    "chunks": 3092,
+    "cases": 25,
+    "hit_at_3": 0.68,
+    "source_recall_at_3": 0.68
+  },
+  {
+    "chunk_words": 100,
+    "overlap_words": 15,
+    "policy": "manual_first",
+    "documents": 19,
+    "chunks": 3092,
+    "cases": 25,
+    "hit_at_3": 0.68,
+    "source_recall_at_3": 0.68
+  },
+  {
+    "chunk_words": 150,
+    "overlap_words": 15,
+    "policy": "distance",
+    "documents": 19,
+    "chunks": 2208,
+    "cases": 25,
+    "hit_at_3": 0.72,
+    "source_recall_at_3": 0.72
+  },
+  {
+    "chunk_words": 150,
+    "overlap_words": 15,
+    "policy": "manual_first",
+    "documents": 19,
+    "chunks": 2208,
+    "cases": 25,
+    "hit_at_3": 0.72,
+    "source_recall_at_3": 0.72
+  },
+  {
+    "chunk_words": 200,
+    "overlap_words": 15,
+    "policy": "distance",
+    "documents": 19,
+    "chunks": 1793,
+    "cases": 25,
+    "hit_at_3": 0.64,
+    "source_recall_at_3": 0.64
+  },
+  {
+    "chunk_words": 200,
+    "overlap_words": 15,
+    "policy": "manual_first",
+    "documents": 19,
+    "chunks": 1793,
+    "cases": 25,
+    "hit_at_3": 0.64,
+    "source_recall_at_3": 0.64
+  }
+]
