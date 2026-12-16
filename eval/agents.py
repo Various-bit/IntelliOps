@@ -18,7 +18,7 @@ from schemas import Claim, Diagnosis, Evidence, Incident, KnowledgeFinding, Root
 from agent.config import load_settings
 from agent.guard.agent import guard_incident
 from agent.knowledge.analyst import analyze_incident as search
-from agent.knowledge.analyst import get_collection
+from agent.knowledge.analyst import get_collection, knowledge_node
 from agent.llm import PRICING_PER_1M, LLMWrapper, get_llm
 from agent.supervisor.diagnosis import supervisor_node
 from agent.supervisor.graph import build_real_graph
@@ -116,19 +116,23 @@ def single_agent(incident: Incident, summary: str, model: LLMWrapper, collection
 
 def multi_agent(incident: Incident, summary: str, budget: float) -> dict:
     """Run the team's graph with LLM synthesis and semantic checking enabled."""
+    knowledge_model = get_llm("knowledge", cache=False, budget_usd=budget)
     supervisor = get_llm("supervisor", cache=False, budget_usd=budget)
     verifier = get_llm("verifier", cache=False, budget_usd=budget)
 
     def assemble(state):
         if state.get("worker_errors"):
             raise RuntimeError("Missing worker result")
+        supervisor.budget_usd = budget - knowledge_model.spent_usd
         diagnosis = diagnose(supervisor, summary, state["telemetry"], state["knowledge"])
-        verifier.budget_usd = budget - supervisor.spent_usd
+        diagnosis.usage = [*knowledge_model.usage, *diagnosis.usage]
+        verifier.budget_usd = supervisor.budget_usd - supervisor.spent_usd
         return diagnosis
 
     graph = build_real_graph(
         {
             "telemetry": lambda state: {"telemetry": analyze_incident(state["incident"], allow_synthetic=False)},
+            "knowledge": partial(knowledge_node, model=knowledge_model),
             "supervisor": partial(supervisor_node, assemble=assemble),
             "verifier": partial(verifier_node, model=verifier),
         }

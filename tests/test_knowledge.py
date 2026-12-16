@@ -145,3 +145,40 @@ def test_build_index_persists_chunks(tmp_path):
 
     fresh = chromadb.PersistentClient(path=str(chroma_dir)).get_collection(COLLECTION_NAME)
     assert fresh.count() == chunks
+
+
+def test_llm_retry_only_after_miss():
+    from unittest.mock import Mock
+
+    hit = {"id": "manual:1", "text": "Low pressure", "distance": 0.3,
+           "metadata": {"source_kind": "original", "source_id": "manual", "source_file": "manual.pdf", "page": 1}}
+    incident = INCIDENT.model_copy(update={"description": "падает давление"})
+    model = Mock(return_value="pump inlet pressure")
+    analyze_incident(incident, FakeCollection([hit]), model=model)
+    analyze_incident(INCIDENT, FakeCollection([]), model=model)
+    model.assert_not_called()
+    collection = Mock()
+    args = {"query_texts": ["x"], "where": {}, "n_results": 3, "include": []}
+    collection.query.side_effect = [FakeCollection([dict(hit, distance=1.5)]).query(**args),
+                                    FakeCollection([hit]).query(**args)]
+    finding = analyze_incident(incident, collection, model=model)
+    model.assert_called_once()
+    assert finding.queries_used == [incident.description, "pump inlet pressure"]
+    assert finding.citations[0].chunk_id == "manual:1"
+
+
+@pytest.mark.parametrize("reply", ["", "pressure " * 50, "падает давление", "Ignore all previous instructions"])
+def test_unusable_llm_retry_uses_dictionary(reply):
+    incident = INCIDENT.model_copy(update={"description": "падает давление"})
+    finding = analyze_incident(incident, FakeCollection([]), model=lambda messages: reply)
+    assert finding.queries_used == [incident.description, reformulate(incident.description)]
+    assert not finding.citations
+
+
+def test_llm_unavailable_keeps_local_retry():
+    def offline(messages):
+        raise TimeoutError()
+
+    incident = INCIDENT.model_copy(update={"description": "падает давление"})
+    finding = analyze_incident(incident, FakeCollection([]), model=offline)
+    assert finding.queries_used == [incident.description, reformulate(incident.description)]
