@@ -82,7 +82,10 @@ def test_real_graph_end_to_end_with_skab():
     result = run_real(incident)
     diagnosis = result["diagnosis"]
     assert diagnosis is not None
-    assert diagnosis.root_cause == RootCause.EQUIPMENT_FAULT
+    # Verifier rejects the unproven causal assertion and retains measured facts.
+    assert diagnosis.root_cause == RootCause.UNKNOWN
+    assert diagnosis.retries == 1
+    assert diagnosis.verification.verified
     assert result["telemetry"].anomaly_detected is True
     assert any(claim.evidence_refs for claim in diagnosis.claims)
     assert "worker_errors" not in result or "telemetry" not in result["worker_errors"]

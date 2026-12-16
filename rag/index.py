@@ -86,12 +86,14 @@ def read_sections(path: Path) -> Iterator[tuple[int, str, str]]:
         yield 0, section, body
 
 
-def chunks_for(path: Path) -> Iterator[Chunk]:
+def chunks_for(path: Path, chunk_words: int = CHUNK_WORDS, overlap_words: int = OVERLAP_WORDS) -> Iterator[Chunk]:
+    if chunk_words <= 0 or not 0 <= overlap_words < chunk_words:
+        raise ValueError("Require chunk_words > 0 and 0 <= overlap_words < chunk_words")
     ordinal = 0
     for page, section, body in read_sections(path):
         words = list(re.finditer(r"\S+", body))
-        for start in range(0, len(words), CHUNK_WORDS - OVERLAP_WORDS):
-            end = min(start + CHUNK_WORDS, len(words))
+        for start in range(0, len(words), chunk_words - overlap_words):
+            end = min(start + chunk_words, len(words))
             ordinal += 1
             yield Chunk(
                 id=f"{path.stem}:{ordinal}",
@@ -108,7 +110,14 @@ def chunks_for(path: Path) -> Iterator[Chunk]:
                 break
 
 
-def build_index(source_dir: Path, chroma_dir: Path, *, embedding_function=None) -> tuple[int, int]:
+def build_index(
+    source_dir: Path,
+    chroma_dir: Path,
+    *,
+    embedding_function=None,
+    chunk_words: int = CHUNK_WORDS,
+    overlap_words: int = OVERLAP_WORDS,
+) -> tuple[int, int]:
     files = sorted(path for path in source_dir.glob("*") if path.is_file() and path.suffix.lower() in FORMATS)
     if not files:
         raise ValueError(f"No Markdown, PDF or HTML documents found in {source_dir}")
@@ -118,7 +127,7 @@ def build_index(source_dir: Path, chroma_dir: Path, *, embedding_function=None) 
     chunks = []
     skipped = []
     for path in files:
-        document_chunks = list(chunks_for(path))
+        document_chunks = list(chunks_for(path, chunk_words, overlap_words))
         if not document_chunks:
             skipped.append(path.name)
             continue
@@ -129,7 +138,8 @@ def build_index(source_dir: Path, chroma_dir: Path, *, embedding_function=None) 
         raise ValueError(f"No text found in any document of {source_dir}")
 
     client = chromadb.PersistentClient(path=str(chroma_dir))
-    collection = client.get_or_create_collection(COLLECTION_NAME, embedding_function=embedding_function)
+    options = {"embedding_function": embedding_function} if embedding_function is not None else {}
+    collection = client.get_or_create_collection(COLLECTION_NAME, **options)
     old_ids = set(collection.get(include=[])["ids"])
     for start in range(0, len(chunks), BATCH_SIZE):
         batch = chunks[start : start + BATCH_SIZE]
@@ -147,11 +157,15 @@ def build_index(source_dir: Path, chroma_dir: Path, *, embedding_function=None) 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--originals", action="store_true", help="Index downloaded PDFs and HTML instead of notes")
+    parser.add_argument("--chunk-words", type=int, default=CHUNK_WORDS)
+    parser.add_argument("--overlap-words", type=int, default=OVERLAP_WORDS)
     args = parser.parse_args()
     settings = load_settings()
     source_dir = settings.corpus_dir / ("originals" if args.originals else "notes")
     try:
-        files, chunks = build_index(source_dir, settings.chroma_dir)
+        files, chunks = build_index(
+            source_dir, settings.chroma_dir, chunk_words=args.chunk_words, overlap_words=args.overlap_words
+        )
     except ValueError as error:
         parser.exit(1, f"{error}\n")
     print(f"Indexed {files} documents and {chunks} chunks in {settings.chroma_dir}")

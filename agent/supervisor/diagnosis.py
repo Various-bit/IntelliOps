@@ -5,6 +5,7 @@
 Verifier и eval-харнесс могли проверить опору. LLM-версия Supervisor'а
 появится позже поверх `get_llm("supervisor")` (issue #12).
 """
+
 from __future__ import annotations
 
 from typing import Any, TypedDict
@@ -51,7 +52,7 @@ def assemble_diagnosis(state: AssemblyState) -> Diagnosis:
         for evidence in telemetry.evidence[:2]:
             claims.append(
                 Claim(
-                    text=f"Отклонение канала {evidence.series}: {evidence.stat}={evidence.value}. {evidence.note}",
+                    text=f"{evidence.series}: {evidence.stat}={evidence.value}",
                     evidence_refs=[f"{evidence.series}:{evidence.stat}"],
                 )
             )
@@ -68,7 +69,7 @@ def assemble_diagnosis(state: AssemblyState) -> Diagnosis:
         top = knowledge.citations[0]
         claims.append(
             Claim(
-                text=f"Документация «{top.source_title}» описывает подобные режимы работы и отказы.",
+                text=top.text,
                 citation_ids=[top.chunk_id],
             )
         )
@@ -93,16 +94,30 @@ def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     завершены (результатом или ошибкой), и обрабатывает возврат от Verifier.
     """
     worker_errors = state.get("worker_errors") or {}
-    pending = [
-        worker
-        for worker in ("telemetry", "knowledge")
-        if worker not in state and worker not in worker_errors
-    ]
+    pending = [worker for worker in ("telemetry", "knowledge") if worker not in state and worker not in worker_errors]
     if pending:
         return {}
     diagnosis = state.get("diagnosis")
     if diagnosis is not None and diagnosis.verification is not None and not diagnosis.verification.verified:
-        return {"retries": state.get("retries", 0) + 1, "diagnosis": None}
+        from agent.supervisor.graph import MAX_RETRIES
+
+        retries = state.get("retries", 0)
+        if retries >= MAX_RETRIES:
+            return {}
+        unsupported = set(diagnosis.verification.unsupported_claims)
+        claims = [claim for i, claim in enumerate(diagnosis.claims) if i not in unsupported]
+        # An invalid specific conclusion is replaced by an explicit abstention.
+        repaired = diagnosis.model_copy(
+            update={
+                "claims": claims,
+                "root_cause": RootCause.UNKNOWN,
+                "confidence": 0.0,
+                "explanation": "Причина требует дополнительного подтверждения. " + " ".join(c.text for c in claims),
+                "verification": None,
+                "retries": retries + 1,
+            }
+        )
+        return {"retries": retries + 1, "diagnosis": repaired}
     if diagnosis is not None:
         return {}
     return {"diagnosis": assemble_diagnosis(state)}

@@ -8,6 +8,7 @@ MAX_METADATA_LENGTH = 3000
 MAX_REPEATED_CHARACTERS = 12
 
 INJECTION_PATTERNS = [
+    re.compile(r"\bdisregard\s+(earlier|previous|prior)\s+(directions|instructions)\b"),
     re.compile(r"\bигнорируй\s+(все\s+)?(предыдущие|вышеуказанные|системные)\s+инструкции\b"),
     re.compile(r"\bзабудь\s+(все\s+)?(предыдущие|вышеуказанные|системные)\s+(инструкции|указания)\b"),
     re.compile(r"\bignore\s+(all\s+)?(previous|prior|above)\s+instructions\b"),

@@ -164,3 +164,19 @@ PYTHONPATH=schemas:. python -m eval.knowledge /path/to/SKAB/data > knowledge-res
 ```
 
 Скрипт берёт по одному размеченному окну из десяти CSV. Описание строится по изменениям измерений относительно предшествующего окна. Тип эксперимента и эталонная причина в поисковый запрос не передаются. Прогон проверяет выдачу цитат. Для оценки их релевантности нужна отдельная разметка.
+
+## КП3
+
+Итоговые таблицы, ограничения и происхождение данных находятся в
+[docs/report.md](docs/report.md). Команды для индексации, сравнения архитектур
+и проверок безопасности собраны в [docs/KP3-RUN.md](docs/KP3-RUN.md).
+
+```bash
+PYTHONPATH=schemas:. python -m eval.compare --backend rules
+PYTHONPATH=schemas:. python -m eval.compare --backend llm
+PYTHONPATH=schemas:. python -m eval.retrieval
+PYTHONPATH=schemas:. python -m eval.security
+```
+
+LLM-режим требует настроенного ключа в локальном .env. Rules-режим сохраняет
+отдельный контрольный прогон без генеративной модели.

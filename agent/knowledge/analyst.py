@@ -42,6 +42,8 @@ def analyze_incident(
     incident: Incident,
     collection: Collection,
     channels: tuple[str, ...] = (),
+    *,
+    allow_retry: bool = True,
 ) -> KnowledgeFinding:
     finding = KnowledgeFinding(incident_id=incident.id)
     query = " ".join([incident.description.strip(), *channels]).strip()
@@ -49,7 +51,7 @@ def analyze_incident(
         finding.summary = "Недостаточно описания или фактов телеметрии для поиска."
         return finding
 
-    retry = reformulate(query)
+    retry = reformulate(query) if allow_retry else ""
     for candidate in dict.fromkeys((query, retry)):
         if not candidate:
             continue

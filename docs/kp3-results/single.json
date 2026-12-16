@@ -1,0 +1,1441 @@
+{
+  "generated_at_utc": "2026-12-14T14:02:52.988765+00:00",
+  "mode": "rules_single",
+  "stub_warning": null,
+  "cases_total": 25,
+  "cases_with_diagnosis": 25,
+  "cases_without_diagnosis": 0,
+  "cases_with_error": 0,
+  "ground_truth_distribution": {
+    "equipment_fault": 25,
+    "sensor_fault": 0,
+    "connectivity": 0,
+    "power": 0,
+    "software": 0,
+    "unknown": 0
+  },
+  "metrics": {
+    "root_cause": {
+      "count": 25,
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "f1_macro_all_classes": 0.16666666666666666,
+      "per_class": {
+        "equipment_fault": {
+          "support": 25,
+          "predicted": 25,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "sensor_fault": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "connectivity": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "power": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "software": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 0,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "note": "f1_macro uses labels present in ground truth or predictions; all_classes includes all six RootCause labels"
+    },
+    "cost_per_diagnosis": {
+      "total_usd": 0.0,
+      "mean_usd_per_diagnosis": 0.0,
+      "cases_with_usage": 0,
+      "cases_evaluated": 25,
+      "note": "no LLM calls in this backend; local compute/embedding costs excluded"
+    },
+    "faithfulness": {
+      "score": 1.0,
+      "supported_claims": 100,
+      "assessed_claims": 100,
+      "total_claims": 100,
+      "not_assessed_claims": 0,
+      "method": "reference/Verifier proxy; no semantic entailment verification",
+      "note": "null means insufficient claim evidence, not 100% faithfulness"
+    }
+  },
+  "retry_count": 0,
+  "cases": [
+    {
+      "case_id": "skab_other_5",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_5",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=0.0411",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Pressure: mean_shift=0.0166",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Pressure, Volume Flow RateRMS, Current) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Pressure:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_6",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_6",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-0.7168",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=0.0597",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Thermocouple, Accelerometer2RMS, Pressure) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_7",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_7",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=0.0843",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.3403",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Accelerometer2RMS, Accelerometer1RMS, Volume Flow RateRMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_8",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_8",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.0006",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS: mean_shift=-0.0054",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Accelerometer2RMS, Accelerometer1RMS, Thermocouple, Volume Flow RateRMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_other_9",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_other_9",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.2916",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.3731",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Accelerometer2RMS, Thermocouple, Accelerometer1RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_0",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_0",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=-3.0707",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=-0.0448",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Thermocouple, Accelerometer1RMS, Accelerometer2RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_1",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_1",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=-0.7496",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=-0.0267",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Thermocouple, Pressure, Volume Flow RateRMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Range CR 32 CR 45 CR 64 CR 95 CR 125 CR 155 CR 185 CR 215 CR 255\nRated flow rate [m3/h] 38 54 77 115 150 185 222 258 306\nFlow rate [m3/h] 18-48 26-70 36-102 58-150 75-190 90-230 110-280 129-336 153–400\nMinimum liquid temperature [°C]1) -30 -30 -30 -20 -20 -20 -20 -20 -20\nMaximum liquid temperature [°C]2) 120 120 120 120 120 120 120 120 120\nMaximum pump efficiency [%] 76 78 79 81 82 82 82 84 85\nMaximum pressure [bar] 27 26 18 19 283) 23 36 25 25\nHigh pressure [bar], on request",
+            "citation_ids": [
+              "grundfos-cr-data:25"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_10",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_10",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.2203",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.0018",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Accelerometer2RMS, Pressure, Accelerometer1RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_11",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_11",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-4.1489",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS: mean_shift=-0.0002",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Accelerometer2RMS, Thermocouple, Accelerometer1RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_12",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_12",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.0",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature: mean_shift=1.6286",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Accelerometer2RMS, Temperature, Pressure, Thermocouple) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_13",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_13",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-6.9365",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer2RMS: mean_shift=0.0002",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Accelerometer2RMS, Pressure, Thermocouple) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer2RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_14",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_14",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=-0.5703",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-3.4637",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Volume Flow RateRMS, Accelerometer1RMS, Thermocouple) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_15",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_15",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-8.3276",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS: mean_shift=0.0003",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Accelerometer1RMS, Thermocouple, Accelerometer2RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_2",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_2",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=-0.0348",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS: mean_shift=0.0001",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Accelerometer1RMS, Accelerometer2RMS, Temperature) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_3",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_3",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-1.3396",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=-0.0276",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Thermocouple, Temperature, Accelerometer2RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_4",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_4",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=-0.0544",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature: mean_shift=0.444",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Temperature, Accelerometer1RMS, Voltage) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_5",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_5",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=-0.0636",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.1525",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Volume Flow RateRMS, Pressure, Temperature) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_6",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_6",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=-0.0261",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature: mean_shift=0.352",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Temperature, Volume Flow RateRMS, Accelerometer2RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_7",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_7",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.8074",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=-0.0124",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Thermocouple, Pressure, Temperature) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_8",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_8",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Thermocouple: mean_shift=0.0146",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature: mean_shift=-0.4432",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Thermocouple, Temperature, Accelerometer2RMS, Volume Flow RateRMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve1_9",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve1_9",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=-0.1994",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-3.8885",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Volume Flow RateRMS, Pressure, Thermocouple) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve2_0",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve2_0",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=-1.661",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Accelerometer1RMS: mean_shift=0.0",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Accelerometer1RMS, Thermocouple, Pressure) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve2_1",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve2_1",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.4267",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Thermocouple: mean_shift=-0.0173",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Volume Flow RateRMS, Thermocouple, Temperature, Pressure) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift",
+              "Thermocouple:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve2_2",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve2_2",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Accelerometer1RMS: mean_shift=-0.0001",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Temperature: mean_shift=1.2276",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Accelerometer1RMS, Temperature, Thermocouple, Accelerometer2RMS) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Accelerometer1RMS:mean_shift",
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "for temperature sensor.\nAll with 1/2 RG connection\nProtecting tube\n∅9 x 50 mm 96430201\nProtecting tube\n∅9 x 100 mm 96430202\nCutting ring bush 96430203\nTemperature sensor, ambient temperature WR 52 tmg(DK: Plesner) -50 to +50 °C ID8295\nDifferential-temperature sensor\nETSD\nHonsberg\n0-20 °C 96409362\nETSD 0-50 °C 96409363\nNote: All sensors have 4-20 mA signal output.\nDanfoss pressure sensor kits\nContent Liquid temperature Pressure[bar] Product number\nDanfoss pressure transmitter, type MBS 3000, with 2 m screened cable.\nConnection: G 1/2 A (DIN 16288 - B6kt)\n5 cable clips (black)\nInstructions PT (400212)\n-40 to +85 °C\n0-4 96428014",
+            "citation_ids": [
+              "grundfos-cr-data:310"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    },
+    {
+      "case_id": "skab_valve2_3",
+      "ground_truth": "equipment_fault",
+      "status": "ok",
+      "predicted_root_cause": "equipment_fault",
+      "confidence": 0.7,
+      "retries": 0,
+      "diagnosis": {
+        "incident_id": "skab_valve2_3",
+        "root_cause": "equipment_fault",
+        "explanation": " Найдено фрагментов первоисточников: 3.",
+        "confidence": 0.7,
+        "claims": [
+          {
+            "text": "Temperature: mean_shift=0.5538",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift"
+            ]
+          },
+          {
+            "text": "Volume Flow RateRMS: mean_shift=-2.7708",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "Отклонения одновременно в нескольких каналах (Temperature, Volume Flow RateRMS, Thermocouple, Pressure) указывают на отказ оборудования, а не на сбой одного датчика.",
+            "citation_ids": [],
+            "evidence_refs": [
+              "Temperature:mean_shift",
+              "Volume Flow RateRMS:mean_shift"
+            ]
+          },
+          {
+            "text": "English (US)\n18\n8.12 Temperature rise\nIt may sometimes be necessary to stop the flow through a pump \nduring operation.\nWhen the flow is stopped, the power to the pump is transferred to \nthe pumped liquid as heat, caus ing a temperature rise in the \nliquid.\nThe result is risk of overhea ting and consequent damage to the \npump. The risk depends on the temperature of the pumped liquid \nand for how long the pump is operating without flow. See the \nfollowing temperature rise table.\nConditions/reservations\nThe listed times ar e subject to the following conditions/\nreservations:\n• No exchange",
+            "citation_ids": [
+              "grundfos-cr-manual:75"
+            ],
+            "evidence_refs": []
+          }
+        ],
+        "verification": null,
+        "retries": 0,
+        "usage": []
+      },
+      "faithfulness": {
+        "supported": 4,
+        "assessed": 4,
+        "total_claims": 4,
+        "method": "reference_ids_proxy"
+      }
+    }
+  ],
+  "backend": "rules",
+  "limitations": "Rules diagnostic control: naive and single share the same assembly; no LLM comparison."
+}

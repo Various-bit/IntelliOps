@@ -160,6 +160,8 @@ def evaluate(
                 raw = runner(incident)
             else:
                 raw = predictions.get(ident)
+            if isinstance(raw, dict) and raw.get("worker_errors"):
+                row["worker_errors"] = raw["worker_errors"]
             value = parse_result(raw, ident)
             diagnosis: Diagnosis | None = value["diagnosis"]
             if diagnosis is None:
@@ -168,6 +170,7 @@ def evaluate(
                 row["status"] = "ok"
                 row["predicted_root_cause"] = diagnosis.root_cause.value
                 row["confidence"] = diagnosis.confidence
+                row["retries"] = diagnosis.retries
                 row["diagnosis"] = diagnosis.model_dump(mode="json")
                 pairs.append((case["truth"], diagnosis.root_cause.value))
                 diagnoses.append(diagnosis)
@@ -199,6 +202,7 @@ def evaluate(
             "cost_per_diagnosis": cost_metrics(diagnoses, mode=mode),
             "faithfulness": aggregate_faithfulness(faithfulness_items),
         },
+        "retry_count": sum(d.retries for d in diagnoses),
         "cases": results,
     }
     return report

@@ -165,8 +165,9 @@ def build_real_graph(nodes: dict[str, Node] | None = None) -> CompiledStateGraph
     """
     from agent.supervisor.diagnosis import supervisor_node
     from agent.telemetry import telemetry_node
+    from agent.verifier import verifier_node
 
-    real: dict[str, Node] = {"supervisor": supervisor_node, "telemetry": telemetry_node}
+    real: dict[str, Node] = {"supervisor": supervisor_node, "telemetry": telemetry_node, "verifier": verifier_node}
     try:
         from agent.guard import guard_node
 

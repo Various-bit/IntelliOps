@@ -61,13 +61,13 @@ def cost_metrics(diagnoses: list[Diagnosis], *, mode: str) -> dict[str, Any]:
 
     recorded = [diagnosis for diagnosis in diagnoses if diagnosis.usage]
     # The shipped stub never contacts an LLM, so its actual LLM cost is zero.
-    if mode == "stub_graph":
+    if mode == "stub_graph" or mode.startswith("rules_"):
         return {
             "total_usd": 0.0,
             "mean_usd_per_diagnosis": 0.0,
             "cases_with_usage": 0,
             "cases_evaluated": len(diagnoses),
-            "note": "stub: no LLM calls; zero cost is not a production cost estimate",
+            "note": "no LLM calls in this backend; local compute/embedding costs excluded",
         }
     if not recorded:
         return {
@@ -99,6 +99,15 @@ def faithfulness_for_case(
     count = len(diagnosis.claims)
     if count == 0:
         return {"supported": 0, "assessed": 0, "total_claims": 0, "method": "no_claims"}
+
+    if diagnosis.verification is not None:
+        unsupported = set(diagnosis.verification.unsupported_claims)
+        valid_indices = set(range(count))
+        if not unsupported <= valid_indices:
+            raise ValueError("Invalid unsupported claim index")
+        if diagnosis.verification.verified or unsupported:
+            return {"supported": count - len(unsupported), "assessed": count,
+                    "total_claims": count, "method": "verifier_flags_proxy"}
 
     if knowledge is not None or telemetry is not None:
         citation_ids = {citation.chunk_id for citation in (knowledge.citations if knowledge else [])}

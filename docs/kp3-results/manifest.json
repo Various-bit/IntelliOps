@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "base_commit": "57e9a7391f870b52d0d64e0e0516d72c54d2e932",
+  "skab_commit": "b2c0d46c2971dcbfe71e26087b6d231998bb91c2",
+  "packages": {
+    "chromadb": "1.5.9",
+    "pypdf": "6.21.4",
+    "onnxruntime": "1.31.1",
+    "langgraph": "1.2.20",
+    "pydantic": "2.14.3"
+  },
+  "embedding_model": "Chroma default all-MiniLM-L6-v2, normalized vectors, squared L2",
+  "live_llm_run": false,
+  "corpus_sha256": {
+    "aws-kinesis-outage.html": "77b93765aa03ec50259a0861c5ad3845547c2730761c46a262a16afdaabaed02",
+    "cloudflare-analytics-outage.html": "5f9947aae3c06afd6a4bd9ac6a7a8ae611ac1a8f363073c142b24a66dc1b1131",
+    "csb-aghorn-pump.pdf": "f9a2545285d4f4efc3f4de5056c31d91b9adb3b0c63c2c9c0e98178cf1131e32",
+    "csb-pemex-cavitation.pdf": "5636e791a18cda93b4aa038dcfed0ade8b0bde5e1b361f3096c4097550142302",
+    "gitlab-postgres-outage.html": "d09535a388f3d250add954587ed43d9fb3076c3a8798b30ae8a28fae78494cc3",
+    "grundfos-cr-data.pdf": "6f56c3d6775747ddab4d4c5df7b5c7ff33c30e66ff192677feb4bc11418413a1",
+    "grundfos-cr-manual.pdf": "684740c1a2e548155f2a8a5f7c62b3d2e3816136cafe1e40df72869d28b24a84",
+    "ifm-pn7094.pdf": "3ef5c8f2ed6ef1127034843ee8e4c98ded093f5e16602ffa576f9ceda9d3d472",
+    "ifm-vnb001.pdf": "805a2267ebef3e0f20afce0bcd15978c636167c913572b6f480d045aefacb52a",
+    "influxdb-line-protocol.html": "4d901f4c0b914052ce784d0ab3e2d5c73c37fbe6735b469ec72b0520b41f0c60",
+    "influxdb-write.html": "8086e737134ea4283d09b74b287e9d894f936a6ad4ac25703885287a1f214ff9",
+    "mosquitto-broker.html": "261db8dc7f3324f2d160bbc20f1fde3219d620ac73d3186538ddb02c63711b69",
+    "mosquitto-config.html": "8518d0708f32f9a929749a8350787c003e3f55f1bc97485367e6da76e04886d3",
+    "mosquitto-sub.html": "a3402eb72ecb02e656605cac9c435af24e8447f55f91d21e0ccb4204aebf07ef",
+    "oasis-mqtt-311.html": "5ee3be2571a184beeab24b82aa332bf5c79e31c3d054d3af66a84bbd813895b0",
+    "oasis-mqtt-5.html": "16f24e2b021d86b3bbb2b39c8b5ee134b3d39f69320ba61d3c07a38af74e696c",
+    "postgres-monitoring.html": "8f52a22b0af5b309da0eae65be31e6ba4c56554ddb1edf01c864846b870d9fcc",
+    "postgres-pitr.html": "226888392409000197c8a817d4d5f7b6ef68a3ca9479d899b2840eb3ed4e885a",
+    "postgres-wal.html": "126835ad310458226e1271200b3b3b6e22db4a2d941364c52525509c7b832c91"
+  }
+}
