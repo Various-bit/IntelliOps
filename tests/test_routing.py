@@ -82,11 +82,15 @@ def test_langsmith_does_not_overwrite_existing_env(monkeypatch, tmp_path):
 
 
 def test_retry_flow_still_bounded():
-    """Возврат от Verifier ограничен MAX_RETRIES (поведение #2/#13 сохранено)."""
+    """Возврат от Verifier ограничен MAX_RETRIES и сохраняет последний диагноз (#15)."""
+    from agent.supervisor.diagnosis import MAX_RETRIES
     from schemas import Verification
 
     def failing_verifier(state):
         diagnosis: Diagnosis = state["diagnosis"]
         return {"diagnosis": diagnosis.model_copy(update={"verification": Verification(verified=False)})}
 
-    assert run_local(INCIDENT, {"verifier": failing_verifier}) is None
+    diagnosis = run_local(INCIDENT, {"verifier": failing_verifier})
+    assert diagnosis is not None
+    assert diagnosis.verification.verified is False
+    assert diagnosis.retries == MAX_RETRIES

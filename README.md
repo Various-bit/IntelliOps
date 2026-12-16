@@ -83,6 +83,15 @@ Telemetry — реальный агент, Knowledge подхватываетс�
 слияния. Через eval-харнесс: `python -m eval.run --runner agent.supervisor.graph:run_real`.
 LLM вызывается только через `get_llm(role)` (`agent/llm.py`, решение — `docs/decisions.md`).
 
+### Цикл возврата от Verifier
+
+Отрицательный вердикт Verifier'а возвращает гипотезу Supervisor'у на доработку:
+диагноз теряет утверждения, которые Verifier не подтвердил, и проверяется заново.
+Число возвратов ограничено `MAX_RETRIES` (`agent/supervisor/diagnosis.py`), после
+исчерпания лимита принимается последний вариант с `Verification.verified=False`.
+Счётчик `Diagnosis.retries` уходит в отчёт eval (`metrics.verifier_returns`), поэтому
+видно, как часто проверка не пропускает черновик с первого раза.
+
 ## Конфигурация (.env)
 
 Все настройки лежат в `.env` (он в `.gitignore`, в репозитории только `.env.example`).

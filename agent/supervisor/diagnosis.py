@@ -16,6 +16,9 @@ from schemas import Claim, Diagnosis, Incident, KnowledgeFinding, RootCause, Tel
 CONFIDENCE_WITH_EVIDENCE = 0.7
 CONFIDENCE_WITHOUT_EVIDENCE = 0.3
 
+# Сколько раз Verifier может вернуть гипотезу на доработку (#15).
+MAX_RETRIES = 1
+
 
 class AssemblyState(TypedDict, total=False):
     incident: Incident
@@ -87,6 +90,52 @@ def assemble_diagnosis(state: AssemblyState) -> Diagnosis:
     )
 
 
+def rework_after_verification(
+    diagnosis: Diagnosis,
+    retries: int,
+    max_retries: int = MAX_RETRIES,
+) -> dict[str, Any] | None:
+    """Возврат гипотезы от Verifier в Supervisor (#15).
+
+    `None` — возвращать нечего: вердикт положительный либо Verifier не запускался.
+    Иначе пока лимит возвратов не исчерпан, диагноз уходит на доработку: Supervisor
+    выбрасывает утверждения, которые Verifier не подтвердил, снимает `verification`
+    (граф проверит диагноз заново) и увеличивает счётчик возвратов. Если Verifier не
+    назвал конкретных утверждений, они сохраняются. Неподтверждённая причина
+    заменяется на unknown, объяснение пересобирается из сохранённых фактов.
+
+    На исчерпании лимита возвращается пустое обновление — диагноз принимается как
+    есть (`verification.verified=False`), чтобы результат и `retries` дошли до
+    eval-отчёта, а не потерялись.
+    """
+    verification = diagnosis.verification
+    if verification is None or verification.verified:
+        return None
+    if retries >= max_retries:
+        return {}
+
+    flagged = {index for index in verification.unsupported_claims if 0 <= index < len(diagnosis.claims)}
+    claims = [claim for index, claim in enumerate(diagnosis.claims) if index not in flagged]
+    explanation = "Причина требует дополнительного подтверждения. " + " ".join(claim.text for claim in claims)
+    if flagged:
+        explanation = (
+            f"{explanation} Возврат от Verifier: исключены неподтверждённые утверждения ({len(flagged)})."
+        ).strip()
+    return {
+        "retries": retries + 1,
+        "diagnosis": diagnosis.model_copy(
+            update={
+                "claims": claims,
+                "root_cause": RootCause.UNKNOWN,
+                "confidence": 0.0,
+                "explanation": explanation,
+                "verification": None,
+                "retries": retries + 1,
+            }
+        ),
+    }
+
+
 def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     """Узел Supervisor для реального графа: маршрут уже отработал, здесь сборка.
 
@@ -98,26 +147,6 @@ def supervisor_node(state: dict[str, Any]) -> dict[str, Any]:
     if pending:
         return {}
     diagnosis = state.get("diagnosis")
-    if diagnosis is not None and diagnosis.verification is not None and not diagnosis.verification.verified:
-        from agent.supervisor.graph import MAX_RETRIES
-
-        retries = state.get("retries", 0)
-        if retries >= MAX_RETRIES:
-            return {}
-        unsupported = set(diagnosis.verification.unsupported_claims)
-        claims = [claim for i, claim in enumerate(diagnosis.claims) if i not in unsupported]
-        # An invalid specific conclusion is replaced by an explicit abstention.
-        repaired = diagnosis.model_copy(
-            update={
-                "claims": claims,
-                "root_cause": RootCause.UNKNOWN,
-                "confidence": 0.0,
-                "explanation": "Причина требует дополнительного подтверждения. " + " ".join(c.text for c in claims),
-                "verification": None,
-                "retries": retries + 1,
-            }
-        )
-        return {"retries": retries + 1, "diagnosis": repaired}
     if diagnosis is not None:
-        return {}
+        return rework_after_verification(diagnosis, state.get("retries", 0), MAX_RETRIES) or {}
     return {"diagnosis": assemble_diagnosis(state)}

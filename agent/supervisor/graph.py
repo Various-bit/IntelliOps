@@ -18,6 +18,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from agent.config import configure_langsmith
+from agent.supervisor.diagnosis import MAX_RETRIES, rework_after_verification, supervisor_node
 from schemas import (
     Diagnosis,
     Incident,
@@ -27,8 +28,7 @@ from schemas import (
     Verification,
 )
 
-MAX_RETRIES = 1
-# Запас на guard + 2 воркера + verifier + цикл возвратов (MAX_RETRIES × ~3 шага).
+# Запас на guard + 2 воркера + verifier + цикл возвратов (MAX_RETRIES × ~2 шага).
 MAX_STEPS = 20
 WORKERS = ("telemetry", "knowledge")
 NODE_NAMES = ("guard", "supervisor", "telemetry", "knowledge", "verifier")
@@ -69,21 +69,24 @@ def _worker_pending(state: GraphState, worker: str) -> bool:
 
 
 def supervisor_stub(state: GraphState) -> dict[str, Any]:
-    """Сборка Diagnosis, когда оба воркера отработали или упали. Маршрут выбирает `route`."""
+    """Сборка Diagnosis, когда оба воркера отработали или упали. Маршрут выбирает `route`.
+
+    Отрицательный вердикт Verifier обрабатывается так же, как в реальном узле
+    (`rework_after_verification`, #15): ограниченное число возвратов и счётчик в диагнозе.
+    """
     if any(_worker_pending(state, worker) for worker in WORKERS):
         return {}
     diagnosis = state.get("diagnosis")
-    if diagnosis is not None and diagnosis.verification is not None and not diagnosis.verification.verified:
-        return {"retries": state.get("retries", 0) + 1, "diagnosis": None}
+    retries = state.get("retries", 0)
     if diagnosis is None:
         return {"diagnosis": Diagnosis(
             incident_id=state["incident"].id,
             root_cause=RootCause.UNKNOWN,
             explanation="stub",
             confidence=0.0,
-            retries=state.get("retries", 0),
+            retries=retries,
         )}
-    return {}
+    return rework_after_verification(diagnosis, retries, MAX_RETRIES) or {}
 
 
 def route(state: GraphState) -> str:
@@ -163,7 +166,6 @@ def build_real_graph(nodes: dict[str, Node] | None = None) -> CompiledStateGraph
     knowledge_node, #22–#24); до тех пор работает заглушка. Supervisor собирает
     черновик диагноза правилами из findings (agent/supervisor/diagnosis.py).
     """
-    from agent.supervisor.diagnosis import supervisor_node
     from agent.telemetry import telemetry_node
     from agent.verifier import verifier_node
 

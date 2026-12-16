@@ -87,6 +87,30 @@ def cost_metrics(diagnoses: list[Diagnosis], *, mode: str) -> dict[str, Any]:
     }
 
 
+def retry_metrics(diagnoses: list[Diagnosis]) -> dict[str, Any]:
+    """Сколько раз Verifier возвращал гипотезу на доработку (#15).
+
+    Считается по `Diagnosis.retries`: значение больше нуля значит, что вердикт
+    был отрицательным хотя бы раз. Лимит на кейс — `agent.supervisor.diagnosis.MAX_RETRIES`.
+    """
+    if not diagnoses:
+        return {
+            "cases_evaluated": 0,
+            "cases_with_returns": 0,
+            "total_returns": 0,
+            "mean_returns_per_diagnosis": None,
+            "max_returns": None,
+        }
+    returns = [diagnosis.retries for diagnosis in diagnoses]
+    return {
+        "cases_evaluated": len(returns),
+        "cases_with_returns": sum(1 for value in returns if value),
+        "total_returns": sum(returns),
+        "mean_returns_per_diagnosis": sum(returns) / len(returns),
+        "max_returns": max(returns),
+    }
+
+
 def faithfulness_for_case(
     diagnosis: Diagnosis,
     knowledge: KnowledgeFinding | None,
